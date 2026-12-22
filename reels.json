@@ -1,5 +1,478 @@
 {
   "libro": "Matemática 2",
   "base_url": "https://aulataller.github.io/matematica-2",
-  "reels": []
+  "reels": [
+    {
+      "slug": "orden-de-los-negativos",
+      "titulo": "Reflejar da vuelta el orden",
+      "capitulo": "C1",
+      "seccion": "§1.1",
+      "tema": "Orden de los negativos",
+      "poster_s": 64
+    },
+    {
+      "slug": "sumar-sextos",
+      "titulo": "Sumar con pasos iguales",
+      "capitulo": "C1",
+      "seccion": "§2",
+      "tema": "Suma de racionales con signo",
+      "poster_s": 106
+    },
+    {
+      "slug": "orden-al-multiplicar",
+      "titulo": "¿Se conserva el orden?",
+      "capitulo": "C1",
+      "seccion": "§3.2",
+      "tema": "Orden y multiplicación por negativos",
+      "poster_s": 71
+    },
+    {
+      "slug": "maquina-inversa",
+      "titulo": "La máquina que deshace",
+      "capitulo": "C1",
+      "seccion": "§4",
+      "tema": "Inverso multiplicativo",
+      "poster_s": 66
+    },
+    {
+      "slug": "escalera-de-potencias",
+      "titulo": "Bajar la escalera de las potencias",
+      "capitulo": "C2",
+      "seccion": "§1",
+      "tema": "Exponente cero y negativo",
+      "poster_s": 65
+    },
+    {
+      "slug": "correr-la-coma",
+      "titulo": "Correr la coma",
+      "capitulo": "C2",
+      "seccion": "§2",
+      "tema": "Notación científica",
+      "poster_s": 98
+    },
+    {
+      "slug": "franjas-de-potencias",
+      "titulo": "Cada exponente, su franja",
+      "capitulo": "C2",
+      "seccion": "§2.1",
+      "tema": "Comparar en notación científica",
+      "poster_s": 66
+    },
+    {
+      "slug": "ordenes-de-magnitud",
+      "titulo": "Del virus al Sol",
+      "capitulo": "C2",
+      "seccion": "§3",
+      "tema": "Orden de magnitud",
+      "poster_s": 84
+    },
+    {
+      "slug": "arboles-de-factores",
+      "titulo": "Dos árboles, los mismos primos",
+      "capitulo": "C3",
+      "seccion": "§1",
+      "tema": "Factorización en primos",
+      "poster_s": 66
+    },
+    {
+      "slug": "periodico-a-fraccion",
+      "titulo": "De un decimal periódico a una fracción",
+      "capitulo": "C3",
+      "seccion": "§3",
+      "tema": "Decimales periódicos",
+      "poster_s": 73
+    },
+    {
+      "slug": "cero-coma-nueve",
+      "titulo": "0,999… es igual a 1",
+      "capitulo": "C3",
+      "seccion": "§4",
+      "tema": "0,999… y 1",
+      "poster_s": 73
+    },
+    {
+      "slug": "placa-y-franja",
+      "titulo": "¿Cuánto mide de verdad la placa?",
+      "capitulo": "C3",
+      "seccion": "§6.1",
+      "tema": "Error de medición",
+      "poster_s": 69
+    },
+    {
+      "slug": "lado-y-arista",
+      "titulo": "El cuadrado junta, el cubo no",
+      "capitulo": "C4",
+      "seccion": "§1",
+      "tema": "Raíz cuadrada y raíz cúbica",
+      "poster_s": 50
+    },
+    {
+      "slug": "raiz-de-una-suma",
+      "titulo": "La raíz de una suma",
+      "capitulo": "C4",
+      "seccion": "§2",
+      "tema": "Raíz de una suma",
+      "poster_s": 65
+    },
+    {
+      "slug": "raiz-de-tres",
+      "titulo": "Un 3 sin pareja",
+      "capitulo": "C4",
+      "seccion": "§4",
+      "tema": "Irracionalidad de √3",
+      "poster_s": 70
+    },
+    {
+      "slug": "espiral-de-raices",
+      "titulo": "La espiral de las raíces",
+      "capitulo": "C4",
+      "seccion": "§5",
+      "tema": "Construcción de raíces",
+      "poster_s": 66
+    },
+    {
+      "slug": "resto-de-un-negativo",
+      "titulo": "¿Qué resto deja −17?",
+      "capitulo": "C5",
+      "seccion": "§2",
+      "tema": "División entera con negativos",
+      "poster_s": 69
+    },
+    {
+      "slug": "cuadrado-de-un-impar",
+      "titulo": "El cuadrado de un impar",
+      "capitulo": "C5",
+      "seccion": "§2.1",
+      "tema": "Restos y cuadrados",
+      "poster_s": 92
+    },
+    {
+      "slug": "solucion-perdida",
+      "titulo": "La solución que se pierde",
+      "capitulo": "C5",
+      "seccion": "§3.3",
+      "tema": "Ecuaciones equivalentes",
+      "poster_s": 70
+    },
+    {
+      "slug": "inecuacion-y-orden",
+      "titulo": "¿Qué números cumplen?",
+      "capitulo": "C5",
+      "seccion": "§4",
+      "tema": "Inecuaciones",
+      "poster_s": 71
+    },
+    {
+      "slug": "proporcional-y-recta",
+      "titulo": "De la proporcionalidad a la recta",
+      "capitulo": "C6",
+      "seccion": "§1",
+      "tema": "Función lineal y pendiente",
+      "poster_s": 71
+    },
+    {
+      "slug": "casi-paralelas",
+      "titulo": "¿Paralelas o casi?",
+      "capitulo": "C6",
+      "seccion": "§2",
+      "tema": "Rectas paralelas",
+      "poster_s": 48
+    },
+    {
+      "slug": "giro-de-una-recta",
+      "titulo": "Un giro de 90°",
+      "capitulo": "C6",
+      "seccion": "§3",
+      "tema": "Rectas perpendiculares",
+      "poster_s": 50
+    },
+    {
+      "slug": "cual-esta-arriba",
+      "titulo": "¿Cuál está más arriba?",
+      "capitulo": "C6",
+      "seccion": "§4.1",
+      "tema": "Comparar funciones lineales",
+      "poster_s": 64
+    },
+    {
+      "slug": "producto-constante",
+      "titulo": "El producto siempre es 12",
+      "capitulo": "C6",
+      "seccion": "§5",
+      "tema": "Proporcionalidad inversa",
+      "poster_s": 110
+    },
+    {
+      "slug": "una-ninguna-infinitas",
+      "titulo": "Una, ninguna o infinitas",
+      "capitulo": "C7",
+      "seccion": "§2",
+      "tema": "Soluciones de un sistema",
+      "poster_s": 94
+    },
+    {
+      "slug": "punto-exacto",
+      "titulo": "El punto exacto",
+      "capitulo": "C7",
+      "seccion": "§3",
+      "tema": "Resolver un sistema",
+      "poster_s": 69
+    },
+    {
+      "slug": "suma-y-diferencia",
+      "titulo": "La suma y la diferencia",
+      "capitulo": "C7",
+      "seccion": "§3.2",
+      "tema": "Suma y resta de ecuaciones",
+      "poster_s": 64
+    },
+    {
+      "slug": "ochenta-empanadas",
+      "titulo": "Las 80 empanadas",
+      "capitulo": "C7",
+      "seccion": "§4",
+      "tema": "Modelizar con un sistema",
+      "poster_s": 69
+    },
+    {
+      "slug": "cuatro-tiras",
+      "titulo": "Cuatro tiras que se mueven",
+      "capitulo": "C8",
+      "seccion": "§1.1",
+      "tema": "Rigidez y cuadriláteros",
+      "poster_s": 69
+    },
+    {
+      "slug": "dos-varillas",
+      "titulo": "Dos varillas deciden la forma",
+      "capitulo": "C8",
+      "seccion": "§2",
+      "tema": "Cuadriláteros por sus diagonales",
+      "poster_s": 69
+    },
+    {
+      "slug": "deslizar-un-vertice",
+      "titulo": "Deslizar un vértice",
+      "capitulo": "C8",
+      "seccion": "§4",
+      "tema": "Áreas que no cambian",
+      "poster_s": 68
+    },
+    {
+      "slug": "barrilete",
+      "titulo": "El barrilete del Conejo",
+      "capitulo": "C8",
+      "seccion": "§4.2",
+      "tema": "Área del romboide",
+      "poster_s": 69
+    },
+    {
+      "slug": "hoja-de-renglones",
+      "titulo": "La hoja de renglones",
+      "capitulo": "C9",
+      "seccion": "§1",
+      "tema": "Partes iguales con paralelas",
+      "poster_s": 69
+    },
+    {
+      "slug": "tales-con-areas",
+      "titulo": "Tales, con áreas",
+      "capitulo": "C9",
+      "seccion": "§2",
+      "tema": "Teorema de Tales",
+      "poster_s": 71
+    },
+    {
+      "slug": "paralelogramo-escondido",
+      "titulo": "El paralelogramo escondido",
+      "capitulo": "C9",
+      "seccion": "§3.4",
+      "tema": "Puntos medios de un cuadrilátero",
+      "poster_s": 69
+    },
+    {
+      "slug": "medir-con-la-sombra",
+      "titulo": "Medir con la sombra",
+      "capitulo": "C9",
+      "seccion": "§5",
+      "tema": "Triángulos semejantes",
+      "poster_s": 70
+    },
+    {
+      "slug": "ampliar-un-triangulo",
+      "titulo": "Ampliar un triángulo",
+      "capitulo": "C9",
+      "seccion": "§5.1",
+      "tema": "Semejanza y área",
+      "poster_s": 69
+    },
+    {
+      "slug": "encerrar-a-pi",
+      "titulo": "Encerrar a π",
+      "capitulo": "C10",
+      "seccion": "§2",
+      "tema": "Aproximación de π",
+      "poster_s": 70
+    },
+    {
+      "slug": "soga-en-la-tierra",
+      "titulo": "La soga alrededor de la Tierra",
+      "capitulo": "C10",
+      "seccion": "§2.2",
+      "tema": "Longitud de la circunferencia",
+      "poster_s": 69
+    },
+    {
+      "slug": "area-del-circulo",
+      "titulo": "El área del círculo",
+      "capitulo": "C10",
+      "seccion": "§3",
+      "tema": "Área del círculo",
+      "poster_s": 71
+    },
+    {
+      "slug": "tres-puntos",
+      "titulo": "Tres puntos y una circunferencia",
+      "capitulo": "C10",
+      "seccion": "§5",
+      "tema": "Circunferencia por tres puntos",
+      "poster_s": 70
+    },
+    {
+      "slug": "inclinar-una-pila",
+      "titulo": "Inclinar una pila",
+      "capitulo": "C11",
+      "seccion": "§1",
+      "tema": "Principio de Cavalieri",
+      "poster_s": 69
+    },
+    {
+      "slug": "cubo-en-piramides",
+      "titulo": "Un cubo en tres pirámides",
+      "capitulo": "C11",
+      "seccion": "§2.1",
+      "tema": "Volumen de la pirámide",
+      "poster_s": 69
+    },
+    {
+      "slug": "sector-y-cono",
+      "titulo": "Del sector al cono",
+      "capitulo": "C11",
+      "seccion": "§3.1",
+      "tema": "Área lateral del cono",
+      "poster_s": 70
+    },
+    {
+      "slug": "esfera-por-cortes",
+      "titulo": "La esfera, corte por corte",
+      "capitulo": "C11",
+      "seccion": "§4",
+      "tema": "Volumen de la esfera",
+      "poster_s": 71
+    },
+    {
+      "slug": "nace-una-pelota",
+      "titulo": "Cómo nace una pelota",
+      "capitulo": "C11",
+      "seccion": "§6.1",
+      "tema": "Del icosaedro a la pelota",
+      "poster_s": 70
+    },
+    {
+      "slug": "parada-y-mediana",
+      "titulo": "¿Dónde va la parada?",
+      "capitulo": "C12",
+      "seccion": "§1.1",
+      "tema": "Mediana y distancias",
+      "poster_s": 69
+    },
+    {
+      "slug": "punto-de-equilibrio",
+      "titulo": "El punto de equilibrio",
+      "capitulo": "C12",
+      "seccion": "§1.2",
+      "tema": "Media y desvíos",
+      "poster_s": 69
+    },
+    {
+      "slug": "area-del-histograma",
+      "titulo": "El área también cuenta",
+      "capitulo": "C12",
+      "seccion": "§2.1",
+      "tema": "Histograma",
+      "poster_s": 69
+    },
+    {
+      "slug": "sumar-desde-abajo",
+      "titulo": "Sumar desde abajo",
+      "capitulo": "C12",
+      "seccion": "§3",
+      "tema": "Frecuencia acumulada",
+      "poster_s": 70
+    },
+    {
+      "slug": "bloques-iguales",
+      "titulo": "Bloques iguales",
+      "capitulo": "C13",
+      "seccion": "§1",
+      "tema": "Principio multiplicativo",
+      "poster_s": 50
+    },
+    {
+      "slug": "cinco-corredores",
+      "titulo": "Cinco corredores",
+      "capitulo": "C13",
+      "seccion": "§2",
+      "tema": "Factorial",
+      "poster_s": 69
+    },
+    {
+      "slug": "grupos-de-tres",
+      "titulo": "¿Cuántos grupos de tres?",
+      "capitulo": "C13",
+      "seccion": "§3",
+      "tema": "Número combinatorio",
+      "poster_s": 69
+    },
+    {
+      "slug": "apretones-de-manos",
+      "titulo": "Los apretones del Conejo",
+      "capitulo": "C13",
+      "seccion": "§3",
+      "tema": "Pares sin orden",
+      "poster_s": 66
+    },
+    {
+      "slug": "contado-dos-veces",
+      "titulo": "Contado dos veces",
+      "capitulo": "C14",
+      "seccion": "§2",
+      "tema": "Probabilidad de A o B",
+      "poster_s": 69
+    },
+    {
+      "slug": "sacar-sin-devolver",
+      "titulo": "Sacar sin devolver",
+      "capitulo": "C14",
+      "seccion": "§3.1",
+      "tema": "Probabilidad sin reposición",
+      "poster_s": 70
+    },
+    {
+      "slug": "moneda-sin-memoria",
+      "titulo": "La moneda no tiene memoria",
+      "capitulo": "C14",
+      "seccion": "§4.1",
+      "tema": "Ensayos independientes",
+      "poster_s": 69
+    },
+    {
+      "slug": "cada-vez-mas-cerca",
+      "titulo": "Cada vez más cerca",
+      "capitulo": "C14",
+      "seccion": "§4.2",
+      "tema": "Frecuencia y probabilidad",
+      "poster_s": 70
+    }
+  ]
 }
