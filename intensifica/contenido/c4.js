@@ -393,7 +393,7 @@ return {
 CAPS[4].resumen = {
   raices: [
     ['Raíz cuadrada', 'Es el número que multiplicado por sí mismo da el tuyo. Hay dos, y se elige el que no es negativo.', '{√(81) = 9}, porque {9 × 9 = 81}.', '{√(a) × √(a) = a}, con {a ≥ 0}', 'Los negativos no tienen raíz cuadrada.'],
-    ['Una ecuación con un cuadrado', 'Tiene dos soluciones: un número y su opuesto.', 'Si {x^2 = 81}, {x} puede ser 9 o −9.', 'Si {x^2 = a} y {a > 0}: {√(a)} y {−√(a)}.', 'No te olvides de la negativa.'],
+    ['Una ecuación con un cuadrado', 'Tiene dos soluciones: un número y su opuesto.', 'Si {x^2 = 81}, {x} puede ser 9 o −9.', 'Si {x^2 = a} y {a > 0}: {√(a)} y {−√(a)}.', 'Acordate de la negativa.'],
     ['Raíz cúbica', 'Es el número que elevado al cubo da el tuyo. Hay uno solo, y tiene el mismo signo.', 'La raíz cúbica de −1.000 es −10, porque {(−10)^3 = −1.000}.', '', '']
   ],
   propiedades: [

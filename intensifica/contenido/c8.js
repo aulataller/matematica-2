@@ -298,7 +298,7 @@ return {
           [`${fr('12 · 6', 2)} = 36`, 'Es lo mismo que la mitad del producto de las diagonales.']
         ]
       },
-      cuidado: 'No te olvides de dividir por 2: el producto de las diagonales es el área del rectángulo que encierra la figura.',
+      cuidado: 'Acordate de dividir por 2: el producto de las diagonales es el área del rectángulo que encierra la figura.',
       videos: [['barrilete', 'El barrilete del Conejo']],
       ej: [
         {

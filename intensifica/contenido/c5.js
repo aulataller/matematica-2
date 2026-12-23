@@ -18,7 +18,7 @@ return {
       esencial: [
         ['Desde este capítulo, el por entre números es un punto.', `${m('4 · 5')} es cuatro por cinco. Con letras no se escribe nada: ${m(`4${x}`)}.`],
         ['El cuadrado de una suma tiene tres partes.', m(`(${A} + ${B})<sup>2</sup> = ${q(A)} + 2${A}${B} + ${q(B)}`)],
-        ['El término del medio son dos rectángulos.', 'Es lo que más se olvida.'],
+        ['El término del medio son dos rectángulos.', 'Los dos van siempre en el resultado.'],
         ['En una resta, cambia el signo del medio.', m(`(${A} − ${B})<sup>2</sup> = ${q(A)} − 2${A}${B} + ${q(B)}`)],
         ['Factor común es distribuir al revés.', m(`8${x} − 12 = 4(2${x} − 3)`)]
       ],
@@ -398,7 +398,7 @@ return {
 // Resumen: [nombre, la idea en palabras, ejemplo, en general (con letras), aclaración]; '' si no hace falta. Entre llaves, matemática; <br> separa renglones.
 CAPS[5].resumen = {
   cuadrados: [
-    ['Cuadrado de una suma', 'Son dos cuadrados y dos rectángulos iguales. No te olvides de los rectángulos.', '{(x + 5)^2 = x^2 + 10x + 25}', '{(a + b)^2 = a^2 + 2 · a · b + b^2}', ''],
+    ['Cuadrado de una suma', 'Son dos cuadrados y dos rectángulos iguales. Acordate de sumar los rectángulos.', '{(x + 5)^2 = x^2 + 10x + 25}', '{(a + b)^2 = a^2 + 2 · a · b + b^2}', ''],
     ['Cuadrado de una resta', 'Es igual, pero la parte del medio se resta.', '{(x − 5)^2 = x^2 − 10x + 25}', '{(a − b)^2 = a^2 − 2 · a · b + b^2}', 'El último término es siempre positivo.'],
     ['Factor común', 'Buscá un número o una letra que esté en todos los términos y escribilo afuera.', '{8x − 12 = 4(2x − 3)}', '{a · b + a · c = a · (b + c)}', 'Se controla distribuyendo.']
   ],
