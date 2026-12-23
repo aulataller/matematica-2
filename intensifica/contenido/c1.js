@@ -423,7 +423,7 @@ CAPS[1].resumen = {
   ],
   desigualdad: [
     ['Multiplicar por un positivo', 'El orden queda igual.', '{−3 < 2}. Por 5: {−15 < 10}.', 'Si {a < b} y {c > 0}: {a × c < b × c}.', ''],
-    ['Multiplicar por un negativo', 'El orden se da vuelta. Hay que cambiar el signo de la desigualdad.', '{−2 < 1}. Por −2: {4 > −2}.', 'Si {a < b} y {c < 0}: {a × c > b × c}.', 'Es lo que más se olvida al resolver.'],
+    ['Multiplicar por un negativo', 'El orden se da vuelta. Hay que cambiar el signo de la desigualdad.', '{−2 < 1}. Por −2: {4 > −2}.', 'Si {a < b} y {c < 0}: {a × c > b × c}.', 'Tenelo presente al resolver.'],
     ['Qué quiere decir menor', 'Un número es menor que otro si para llegar al otro hay que moverse a la derecha.', '{−3 < 2} porque {2 − (−3) = 5}, que es positivo.', '{a < b} cuando {b − a > 0}.', '']
   ],
   division: [
