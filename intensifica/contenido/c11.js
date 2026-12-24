@@ -6,7 +6,7 @@ const cil = (cx, y, r, h, e = r * .28) => el(cx, y + h, r, e, 'g') + `<path clas
 const cono = (cx, y, r, h, e = r * .28) => el(cx, y + h, r, e, 'g') + L(cx - r, y + h, cx, y) + L(cx + r, y + h, cx, y);
 return {
   num: 11, titulo: 'Cuerpos geométricos: volumen, rectas y planos', corto: 'pirámides y cuerpos redondos',
-  mapa: [['cilindro', 'espacio'], ['piramide'], ['cono', 'esfera']],
+  mapa: [['cilindro', 'espacio'], ['piramide', 'cortes'], ['cono', 'esfera']],
   fuera: 'Quedan en el libro las pruebas de los volúmenes (secciones 2.1 a 2.3 y 4, páginas 151 a 154, 156 y 157), la recta perpendicular a un plano (sección 5.1, página 160) y los cuerpos con más de un tipo de caras (sección 6, páginas 162 a 164), con el video "Cómo nace una pelota".',
   previo: 'Este capítulo usa el <a href="#10/area">área del círculo</a> y los <a href="#10/arcos">sectores</a> (capítulo 10), el volumen del prisma (Matemática 1, capítulo 11) y Pitágoras (capítulo 4).',
   pregunta: 'un cucurucho y un vaso cilíndrico tienen la misma boca y la misma altura. ¿Cuántos cucuruchos llenan el vaso?',
@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'espacio', t: 'Rectas en el espacio', sec: 'Sección 5', pag: '159 a 161', antes: [],
+      id: 'espacio', t: 'Rectas en el espacio', sec: 'Secciones 5 y 5.1', pag: '159 a 161', antes: [],
       meta: 'Decidir si dos rectas se cortan, son paralelas o son alabeadas.',
       esencial: [
         ['En el espacio, dos rectas distintas se cortan, son paralelas o son alabeadas.', ''],
@@ -339,6 +339,76 @@ return {
           mirar: ['Dice que el radio es la mitad.', 'Compara las superficies: un cuarto cada una, ocho veces.']
         }
       ]
+    },
+    {
+      id: 'cortes', t: 'Cortar un cuerpo con un plano', sec: 'Sección 5.2', pag: '161 y 162', antes: ['espacio'],
+      meta: 'Anticipar qué figura aparece en un corte y calcular la diagonal de una caja.',
+      esencial: [
+        ['El corte de un cubo es un polígono.', 'Tiene tantos lados como caras atraviesa el plano: entre 3 y 6.'],
+        ['Cilindro: paralelo a la base, un círculo; si contiene al eje, un rectángulo.', ''],
+        ['Cono: paralelo a la base, un círculo más chico; si contiene al eje, un triángulo isósceles.', ''],
+        ['Si el plano está inclinado y corta todo el costado, el borde es una elipse.', 'Vale para los dos, sin tocar las bases.'],
+        ['El corte de una esfera es siempre un círculo.', 'El más grande pasa por el centro.']
+      ],
+      fig: () => svg(340, 176, P([[70, 148], [250, 112], [250, 22], [70, 58]], 'g') + R(70, 58, 130, 90, 'nada') + L(70, 58, 120, 22) + L(200, 58, 250, 22) + L(120, 22, 250, 22) + L(200, 148, 250, 112) + `<path class="eje" d="M70 148L120 112H250M120 112V22M70 148L250 112"/>` + L(70, 148, 250, 22, 'gr') + T(135, 166, '6', 'f') + T(236, 142, '2', 'f') + T(262, 72, '9', 'f') + T(150, 84, 'd', 'f'), 'Caja de 6 por 2 por 9. El plano que contiene dos aristas verticales opuestas la corta en un rectángulo, y su diagonal es la de la caja'),
+      ejemplo: {
+        t: '¿Cuánto mide la diagonal de una caja de 6 cm por 2 cm por 9 cm?',
+        pasos: [
+          ['Un rectángulo', 'Es el corte que contiene dos aristas verticales opuestas. Su diagonal es la de la caja.'],
+          ['6² + 2² = 40', 'El cuadrado de la diagonal de la base, con Pitágoras.'],
+          ['<i>d</i>² = 40 + 9² = 121', 'Pitágoras otra vez: la altura es perpendicular a la diagonal de la base.'],
+          ['<i>d</i> = 11', 'La diagonal mide 11 cm.']
+        ]
+      },
+      cuidado: 'Un plano corta a cada cara, a lo sumo, en un segmento. Por eso el corte de un cubo no puede tener más de 6 lados.',
+      videos: [['cortar-un-cubo', 'Cortar un cubo']],
+      ej: [
+        {
+          tipo: 'op', ini: [0], rnd: () => [azar(0, 5)],
+          make: t => {
+            const [q, ok, ops, por] = [
+              ['Un plano contiene al eje de un cono recto. ¿Qué figura es el corte?', 1, ['Un círculo', 'Un triángulo isósceles', 'Un rectángulo'], 'Pasa por el vértice y por un diámetro de la base. Los dos bordes inclinados son iguales.'],
+              ['Un plano corta un cilindro recto, paralelo a la base. ¿Qué figura es el corte?', 0, ['Un círculo igual a la base', 'Un círculo más chico', 'Un rectángulo'], 'A cualquier altura, el cilindro tiene el mismo ancho.'],
+              ['Un plano contiene al eje de un cilindro recto. ¿Qué figura es el corte?', 2, ['Un círculo', 'Un triángulo isósceles', 'Un rectángulo'], 'Dos lados son diámetros de las bases y los otros dos, la altura.'],
+              ['Un plano corta un cono recto entre la base y el vértice, paralelo a la base. ¿Qué figura es el corte?', 1, ['Un círculo igual a la base', 'Un círculo más chico', 'Un triángulo'], 'El cono se achica hacia el vértice.'],
+              ['Un plano corta una esfera sin pasar por el centro. ¿Qué figura es el corte?', 0, ['Un círculo', 'Una figura limitada por una elipse', 'Depende de la inclinación'], 'La esfera es igual desde todos lados: cualquier corte es un círculo.'],
+              ['Un plano inclinado corta un cilindro recto sin tocar las bases. ¿Qué borde tiene el corte?', 2, ['Una circunferencia', 'Un rectángulo', 'Una elipse'], 'Es más largo en la dirección en que se inclina.']][t];
+            return { q, ok, ops, pistas: ['Imaginá que lo cortás con un cuchillo.', '¿El plano toca las bases? ¿Pasa por el eje?'], err: [0, 1, 2].filter(i => i !== ok).map(i => [i, por]), por };
+          }
+        },
+        {
+          tipo: 'num', ini: [5], rnd: () => [elegir(4, 5, 6)],
+          make: k => ({
+            q: `Un plano corta un cubo y el corte tiene ${k} lados. ¿Cuántas caras del cubo no atraviesa?`, r: 6 - k,
+            pistas: ['¿De dónde sale cada lado del corte?', `Hay un lado por cada cara atravesada. El cubo tiene 6 caras.`],
+            err: [[k, 'Esas son las que atraviesa.'], [12 - k, 'El cubo tiene 12 aristas, pero 6 caras.']],
+            por: `Atraviesa ${k} de las 6 caras.`
+          })
+        },
+        {
+          tipo: 'num', ini: [2, 3, 6, 7], rnd: () => { const [a, b, c, d] = elegir([1, 2, 2, 3], [2, 3, 6, 7], [1, 4, 8, 9], [4, 4, 7, 9], [6, 6, 7, 11], [2, 5, 14, 15], [2, 10, 11, 15], [2, 4, 4, 6]), k = d < 8 ? azar(1, 3) : 1; return [a * k, b * k, c * k, d * k]; },
+          make: (a, b, c, d) => ({
+            q: `Una caja mide ${a} cm por ${b} cm por ${c} cm. ¿Cuánto mide su diagonal?`, r: d, u: 'cm',
+            pistas: ['Primero mirá la diagonal de la base.', m(`${a}² + ${b}² + ${c}²`)],
+            err: [[a + b + c, 'Sumaste las aristas. Se suman sus cuadrados.'], [d * d, 'Ese es el cuadrado de la diagonal. Falta la raíz.']],
+            por: `${m(`${a * a} + ${b * b} + ${c * c} = ${d * d}`)}, y su raíz es ${d}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [13, 5, 12], rnd: () => { const [h, r, R] = elegir([5, 12, 13], [12, 5, 13], [6, 8, 10], [8, 6, 10], [8, 15, 17], [9, 12, 15], [12, 9, 15]); return [R, h, r]; },
+          make: (R, h, r) => ({
+            q: `Una esfera tiene ${R} cm de radio. Un plano la corta a ${h} cm del centro. ¿Qué radio tiene el círculo del corte?`, r, u: 'cm',
+            pistas: ['Uní el centro con el borde del corte. ¿Cuánto mide?', `Es un triángulo rectángulo: la hipotenusa es ${R} y un cateto, ${h}.`],
+            err: [[R - h, 'Restaste los lados. Se restan los cuadrados.'], [r * r, 'Falta la raíz.'], [R, 'Ese es el del corte que pasa por el centro.']].filter(e => e[0] !== r),
+            por: `${m(`${R * R} − ${h * h} = ${r * r}`)}, y su raíz es ${r}.`
+          })
+        },
+        {
+          tipo: 'txt', q: 'Una vela tiene forma de cilindro. ¿Cómo la cortarías de una sola vez para que aparezca un círculo, un rectángulo o una elipse?',
+          modelo: 'Para el círculo, paralelo a la base. Para el rectángulo, de arriba hacia abajo, siguiendo la mecha, que es el eje. Para la elipse, inclinado, sin llegar a las bases.',
+          mirar: ['Describe la posición de cada corte.', 'Usa la base y el eje como referencia.']
+        }
+      ]
     }
   ],
 
@@ -352,7 +422,9 @@ return {
     { t: 'cono', q: 'Un vaso cilíndrico tiene 270 cm³. ¿Cuánto entra en un cono de igual boca y altura?', ok: 2, ops: ['135 cm³', '270 cm³', '90 cm³'], err: { 0: 'El cono es un tercio, no la mitad.', 1: 'El cono se va afinando: entra menos.' } },
     { t: 'cono', q: 'Un cono tiene 3 cm de radio y 4 cm de altura. ¿Cuánto mide la generatriz?', ok: 1, ops: ['7 cm', '5 cm', '4 cm'], err: { 0: 'No se suman: es Pitágoras.', 2: 'Esa es la altura. La generatriz es el borde inclinado.' } },
     { t: 'esfera', q: 'Una esfera tiene 3 cm de radio. ¿Cuál es su volumen?', ok: 0, ops: [m('36π cm³'), m('12π cm³'), m('108π cm³')], err: { 1: 'El radio va al cubo: 27, no 9.', 2: 'Falta dividir por 3.' } },
-    { t: 'esfera', q: '¿Cuántos círculos del mismo radio suman la superficie de una esfera?', ok: 2, ops: ['2', '3', '4'], err: { 0: 'Dos cubrirían menos que las dos mitades.', 1: 'La superficie es 4πr².' } }
+    { t: 'esfera', q: '¿Cuántos círculos del mismo radio suman la superficie de una esfera?', ok: 2, ops: ['2', '3', '4'], err: { 0: 'Dos cubrirían menos que las dos mitades.', 1: 'La superficie es 4πr².' } },
+    { t: 'cortes', q: 'Un plano contiene al eje de un cono recto. ¿Qué figura es el corte?', ok: 1, ops: ['Un círculo', 'Un triángulo', 'Un rectángulo'], err: { 0: 'Eso pasa cuando es paralelo a la base.', 2: 'Eso pasa con un cilindro.' } },
+    { t: 'cortes', q: 'Una caja mide 1 cm por 2 cm por 2 cm. ¿Cuánto mide su diagonal?', ok: 2, ops: ['5 cm', '9 cm', '3 cm'], err: { 0: 'Sumaste las aristas. Se suman sus cuadrados.', 1: 'Ese es el cuadrado. Falta la raíz.' } }
   ],
 
   examen: [
@@ -385,6 +457,11 @@ return {
       temas: ['esfera', 'cono'], q: ['Una bola maciza de cera de 6 cm de radio se derrite en un molde con forma de cono, también de 6 cm de radio.', ['¿Qué altura tiene que tener el molde para que entre justo?', '¿Y si la bola y el molde tuvieran radio r?']],
       res: [`<b>a)</b> La bola mide ${m('288π')} cm³. El cono, ${m(`${fr('36π · h', 3)} = 12π · h`)}. Tiene que tener 24 cm.`, `<b>b)</b> De ${m(`${fr('πr²h', 3)} = ${fr(4, 3)}πr³`)} sale ${m('h = 4r')}.`],
       si: 'Iguala los dos volúmenes.', no: 'Comparar solo los radios.'
+    },
+    {
+      temas: ['cortes'], q: ['', ['¿Qué figuras aparecen si se corta un cono recto paralelo a la base y si el plano contiene al eje?', 'Calculá la diagonal de una caja de 4 cm por 5 cm por 20 cm.', 'Una esfera de 10 cm de radio se corta a 6 cm del centro. ¿Qué área tiene el corte? Escribila con π.']],
+      res: ['<b>a)</b> Un círculo más chico que la base y un triángulo isósceles.', `<b>b)</b> ${m(`${raiz('16 + 25 + 400')} = 21`)} cm.`, `<b>c)</b> El radio del corte es ${m(`${raiz('100 − 36')} = 8`)} cm. El área, 64π cm².`],
+      si: 'Dibuja el triángulo rectángulo en b y en c.', no: 'En c, usar 4 como radio.'
     }
   ]
 };
@@ -412,6 +489,11 @@ CAPS[11].resumen = {
   esfera: [
     ['Volumen de la esfera', 'Ocupa dos tercios de la lata donde entra justa.', 'Radio 6: {[4/3] · 216π = 288π}.', '{V = [4/3]πr^{3}}', 'El radio va al cubo.'],
     ['Superficie de la esfera', 'Es la de cuatro círculos del mismo radio.', 'Radio 6: {4 · 36π = 144π}.', '{S = 4πr^{2}}', 'El radio va al cuadrado.']
+  ],
+  cortes: [
+    ['Cortar un cubo', 'El corte es un polígono con un lado por cada cara que atraviesa el plano.', 'Si atraviesa 5 caras, es un pentágono.', '', 'Puede tener de 3 a 6 lados.'],
+    ['Cortar un cuerpo redondo', 'Paralelo a la base da un círculo. Si contiene al eje, el cilindro da un rectángulo y el cono, un triángulo.', 'Una esfera da siempre un círculo.', '', 'Si el plano se inclina y corta todo el costado, el borde es una elipse.'],
+    ['Diagonal de una caja', 'Pitágoras dos veces: primero en la base y después con la altura.', 'En el dibujo: {√(36 + 4 + 81) = 11}.', '{d = √(a^{2} + b^{2} + c^{2})}', '']
   ]
 };
-CAPS[11].figs = { cilindro: 2, espacio: 0, piramide: 0, cono: 1, esfera: 0 };
+CAPS[11].figs = { cilindro: 2, espacio: 0, piramide: 0, cono: 1, esfera: 0, cortes: 2 };

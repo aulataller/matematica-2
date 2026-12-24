@@ -6,7 +6,7 @@ const polar = (cx, cy, r, g) => [+(cx + r * Math.cos(g * Math.PI / 180)).toFixed
 const sector = (cx, cy, r, g, c = 'g') => `<path class="${c}" d="M${cx} ${cy}L${polar(cx, cy, r, 0)}A${r} ${r} 0 ${g > 180 ? 1 : 0} 0 ${polar(cx, cy, r, g)}Z"/>`;
 return {
   num: 10, titulo: 'Circunferencia, círculo y el número π', corto: 'circunferencia, círculo y π',
-  mapa: [['longitud', 'puntos'], ['encerrar', 'area'], ['arcos']],
+  mapa: [['longitud', 'puntos'], ['encerrar', 'area'], ['arcos'], ['angulos']],
   fuera: 'Quedan en el libro las cuentas con el polígono de 12 lados (sección 2, páginas 137 y 138), el paso de los polígonos al círculo (sección 3, página 141) y la prueba de que el centro es único (sección 5, páginas 144 y 145).',
   previo: 'Este capítulo usa la <a href="#9/semejantes">semejanza</a> (capítulo 9), Pitágoras (capítulo 4) y la mediatriz (Matemática 1, capítulo 10).',
   pregunta: 'una rueda de 70 cm de diámetro da 1.000 vueltas. ¿Hay un número que sirva para todas las ruedas?',
@@ -341,6 +341,81 @@ return {
           mirar: ['Dice que el arco y el área se triplican.', 'Usa que el radio es el mismo.']
         }
       ]
+    },
+    {
+      id: 'angulos', t: 'Ángulo central e inscripto', sec: 'Sección 5.1', pag: '145 y 146', antes: ['arcos'],
+      meta: 'Relacionar los ángulos que abarcan un mismo arco.',
+      esencial: [
+        ['El ángulo central tiene el vértice en el centro.', ''],
+        ['El inscripto tiene el vértice en la circunferencia, y sus lados la cortan.', ''],
+        ['Si abarcan el mismo arco, el central es el doble del inscripto.', 'Por eso todos los inscriptos de un mismo arco son iguales.'],
+        ['Si el arco es media circunferencia, el inscripto es recto.', 'El central mide 180°.'],
+        ['El semiinscripto tiene un lado tangente.', 'También es la mitad del central.']
+      ],
+      fig: () => { const o = [170, 92], r = 74, a = polar(...o, r, 220), b = polar(...o, r, 320), q = polar(...o, r, 140), dir = (u, v) => Math.atan2(u[1] - v[1], v[0] - u[0]) * 180 / Math.PI; return svg(340, 186, C(...o, r, 'nada') + L(...a, ...o, 'gr') + L(...q, ...b, 'gr') + L(...q, ...a, 'gr') + ang(...o, 220, 320, 17, '100°', 14) + ang(...q, dir(q, a) , dir(q, b), 22, '50°', 14) + [a, b, q, o].map(u => C(...u, 4, 'n')).join('') + T(a[0] - 12, a[1] + 14, 'A', 'f') + T(b[0] + 12, b[1] + 14, 'B', 'f') + T(q[0] - 12, q[1] - 4, 'P', 'f') + T(182, 84, 'O', 'f'), 'Circunferencia de centro O. PB es un diámetro. El ángulo central AOB mide 100° y el inscripto APB, 50°'); },
+      ejemplo: {
+        t: 'PB es un diámetro y el ángulo central AOB mide 100°. ¿Cuánto mide el inscripto APB?',
+        pasos: [
+          ['180° − 100° = 80°', 'Es el ángulo AOP, porque P, O y B están alineados.'],
+          ['OA = OP', 'Son radios. Los ángulos de A y de P son iguales.'],
+          [`${fr('180° − 80°', 2)} = 50°`, 'Los tres ángulos del triángulo AOP suman 180°.'],
+          ['50° · 2 = 100°', 'El central es el doble del inscripto.']
+        ]
+      },
+      cuidado: 'Antes de usar el doble o la mitad, fijate que los dos ángulos abarquen el mismo arco.',
+      videos: [['la-mitad-del-central', 'La mitad del central']],
+      ej: [
+        {
+          tipo: 'num', ini: [84], rnd: () => [azar(20, 85) * 2],
+          make: c => ({
+            q: `Un ángulo central mide ${c}°. ¿Cuánto mide un inscripto que abarca el mismo arco?`, r: c / 2, u: '°',
+            pistas: ['¿Cuál de los dos es más grande?', 'El central es el doble del inscripto.'],
+            err: [[2 * c, 'Es al revés: el central es el doble.'], [c, 'Los iguales son dos inscriptos. El central es más grande.'], [180 - c, 'No suman 180°: uno es la mitad del otro.']].filter(e => e[0] !== c / 2),
+            por: `${m(`${c} ÷ 2 = ${n(c / 2)}`)}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [37], rnd: () => { let k; do k = azar(20, 88); while (k === 35); return [k]; },
+          make: i => ({
+            q: `Un ángulo inscripto mide ${i}°. ¿Cuánto mide el central que abarca el mismo arco?`, r: 2 * i, u: '°',
+            pistas: ['¿Es más grande o más chico?', 'Es el doble.'],
+            err: [[i / 2, 'Es al revés: el inscripto es la mitad.'], [i, 'El central es más grande.']],
+            por: `${m(`2 · ${i} = ${2 * i}`)}.`
+          })
+        },
+        {
+          tipo: 'op', ini: [62], rnd: () => [elegir(azar(25, 59), azar(61, 85))],
+          make: i => ({
+            q: `A, B, P y Q están en una circunferencia. P y Q quedan del mismo lado de la cuerda AB. El ángulo APB mide ${i}°. ¿Cuánto mide AQB?`, ok: 2, ops: [`${180 - i}°`, `${2 * i}°`, `${i}°`],
+            pistas: ['¿Qué arco abarca cada uno?', '¿Cuánto mide el central de ese arco?'],
+            err: [[0, 'Eso pasa si P y Q quedan uno de cada lado de AB.'], [1, 'Ese es el central. Q está en la circunferencia.']],
+            por: 'Los dos son la mitad del mismo central.'
+          })
+        },
+        {
+          tipo: 'num', ini: [41], rnd: () => { let k; do k = azar(15, 75); while (k === 28 || k === 45); return [k]; },
+          make: a => ({
+            q: `AB es un diámetro y P es otro punto de la circunferencia. El ángulo PAB mide ${a}°. ¿Cuánto mide PBA?`, r: 90 - a, u: '°',
+            pistas: ['¿Cuánto mide el ángulo de vértice P?', `Abarca media circunferencia: es recto. Los tres suman 180°.`],
+            err: [[180 - a, 'Falta restar el ángulo de P.'], [90, 'Ese es el de P.'], [a, 'Serían iguales solo si P estuviera en la mitad del arco.']],
+            por: `${m(`180 − 90 − ${a} = ${90 - a}`)}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [54], rnd: () => [azar(20, 85)],
+          make: s => ({
+            q: `Un ángulo semiinscripto mide ${s}°. ¿Cuánto mide el central que abarca el mismo arco?`, r: 2 * s, u: '°',
+            pistas: ['El semiinscripto se comporta como un inscripto.', 'Es la mitad del central.'],
+            err: [[s / 2, 'Es al revés: el central es el doble.'], [s, 'Un inscripto del mismo arco mide eso. El central, más.'], [90 - s, 'Ese ángulo está entre la cuerda y el radio.']],
+            por: `${m(`2 · ${s} = ${2 * s}`)}.`
+          })
+        },
+        {
+          tipo: 'txt', q: 'En el borde de una plaza redonda hay un mural curvo. Dos personas lo miran desde el borde, del lado de enfrente, en lugares distintos. ¿Quién lo ve con un ángulo más grande? ¿Y desde el centro de la plaza?',
+          modelo: 'Las dos lo ven con el mismo ángulo: son inscriptos que abarcan el mismo arco, el del mural. Desde el centro, el ángulo es central y mide el doble.',
+          mirar: ['Reconoce dos inscriptos del mismo arco.', 'Dice que el central es el doble.']
+        }
+      ]
     }
   ],
 
@@ -354,7 +429,9 @@ return {
     { t: 'area', q: 'Un círculo tiene 6 cm de radio. ¿Cuál es su área?', ok: 1, ops: [m('12π cm²'), m('36π cm²'), m('144π cm²')], err: { 0: 'Eso corresponde a la longitud. 6² es 6 · 6.', 2: 'Usaste el diámetro.' } },
     { t: 'area', q: 'Si el radio se duplica, ¿qué pasa con el área del círculo?', ok: 2, ops: ['Se duplica', 'Se multiplica por 3', 'Se multiplica por 4'], err: { 0: 'Eso pasa con la longitud.', 1: 'Probá: 1² es 1 y 2² es 4.' } },
     { t: 'arcos', q: '¿Qué parte del círculo es un sector de 60°?', ok: 0, ops: [fr(1, 6), fr(1, 3), fr(1, 60)], err: { 1: 'Se compara con 360°, no con 180°.', 2: 'Se divide 60 por 360.' } },
-    { t: 'arcos', q: 'Un sector de 90° tiene 4 cm de radio. ¿Cuánto mide su arco?', ok: 1, ops: [m('4π cm'), m('2π cm'), m('8π cm')], err: { 0: 'Es el valor del área. Para el arco, un cuarto de 8π.', 2: 'Esa es la circunferencia entera.' } }
+    { t: 'arcos', q: 'Un sector de 90° tiene 4 cm de radio. ¿Cuánto mide su arco?', ok: 1, ops: [m('4π cm'), m('2π cm'), m('8π cm')], err: { 0: 'Es el valor del área. Para el arco, un cuarto de 8π.', 2: 'Esa es la circunferencia entera.' } },
+    { t: 'angulos', q: 'Un ángulo central mide 80°. ¿Cuánto mide un inscripto que abarca el mismo arco?', ok: 1, ops: ['160°', '40°', '80°'], err: { 0: 'Es al revés: el central es el doble.', 2: 'El vértice está más lejos del arco: el ángulo es más chico.' } },
+    { t: 'angulos', q: 'AB es un diámetro y P es otro punto de la circunferencia. ¿Cuánto mide el ángulo APB?', ok: 0, ops: ['90°', '180°', 'Depende de P'], err: { 1: 'Ese es el central. El inscripto es la mitad.', 2: 'Todos los inscriptos que abarcan el mismo arco son iguales.' } }
   ],
 
   examen: [
@@ -387,6 +464,11 @@ return {
       temas: ['longitud', 'area'], q: ['Una foto circular se amplía de modo que su borde mida el triple.', ['¿Qué pasa con el radio?', '¿Qué pasa con el área?', 'El marco cuesta según el borde y el papel, según el área. ¿Qué aumenta más?']],
       res: ['<b>a)</b> Se multiplica por 3: la longitud es proporcional al radio.', '<b>b)</b> Se multiplica por 9.', '<b>c)</b> El papel: 9 veces contra 3.'],
       si: 'Distingue el factor del largo y el del área.', no: 'Contestar que los dos se triplican.'
+    },
+    {
+      temas: ['angulos'], q: ['A, B y P están en una circunferencia de centro O. El ángulo central AOB mide 140° y P está en el arco más grande, a la misma distancia de A que de B.', ['¿Cuánto mide el ángulo APB?', '¿Y los otros dos ángulos del triángulo APB?', '¿Cambia el ángulo de P si el punto se mueve por ese arco?']],
+      res: ['<b>a)</b> La mitad del central: 70°.', `<b>b)</b> Son iguales, porque PA = PB: ${m(`${fr('180 − 70', 2)} = 55`)}. Miden 55° cada uno.`, '<b>c)</b> No: sigue abarcando el mismo arco, así que mide siempre 70°. Los otros dos sí cambian.'],
+      si: 'Dice qué arco abarca cada ángulo.', no: 'En c, decir que cambia porque el punto se mueve.'
     }
   ]
 };
@@ -412,6 +494,10 @@ CAPS[10].resumen = {
   arcos: [
     ['Arco y sector', 'Fijate qué parte de la vuelta es el ángulo. El arco y el sector son esa misma parte del borde y del círculo.', '120° es un tercio. Con radio 6:<br>arco {[1/3] · 12π = 4π}<br>sector {[1/3] · 36π = 12π}', 'arco = {[α/360] · 2πr}<br>sector = {[α/360] · πr^{2}}', ''],
     ['Sector con el arco', 'Es como un triángulo: el arco es la base y el radio, la altura.', '{[4π · 6/2] = 12π}', 'sector = {[arco · r/2]}', '']
+  ],
+  angulos: [
+    ['Central e inscripto', 'El central tiene el vértice en el centro y el inscripto, en la circunferencia. Si abarcan el mismo arco, el central es el doble.', 'En el dibujo: 100° y 50°.', 'inscripto = {[central/2]}', 'El semiinscripto, que tiene un lado tangente, también es la mitad.'],
+    ['Media circunferencia', 'Si los lados del inscripto pasan por los extremos de un diámetro, el ángulo es recto.', 'El central mide 180° y el inscripto, 90°.', '', 'No importa dónde esté el vértice.']
   ]
 };
-CAPS[10].figs = { longitud: 0, puntos: 0, encerrar: 0, area: 0, arcos: 0 };
+CAPS[10].figs = { longitud: 0, puntos: 0, encerrar: 0, area: 0, arcos: 0, angulos: 0 };
