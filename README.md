@@ -86,3 +86,17 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 
 Para reemplazar un video ya impreso en el libro se sobrescribe el MP4 con el mismo
 slug: el QR sigue funcionando. Nunca cambiar ni borrar un slug que ya está en un QR impreso.
+
+## Actividades para mover figuras
+
+Páginas propias que acompañan los recuadros del libro con programas de geometría o graficadores. Se abren desde Intensificá.
+
+| Actividad | Libro | Dirección |
+|---|---|---|
+| Dos números que mueven una recta | C6 §1.3 | `/g/recta/` |
+| Mover la V | C6 §4.2 | `/g/valor-absoluto/` |
+| Un paralelogramo que se mueve | C8 §3 | `/g/paralelogramo/` |
+| Un vértice que recorre la circunferencia | C10 §5.1 | `/g/inscripto/` |
+| Cortes en la pantalla | C11 §5.2 | `/g/cortes/` |
+
+`g/g.js` y `g/g.css` son comunes a todas, e iguales en Matemática 2 y 3; cada carpeta tiene su `actividad.js`. No usan programas ni servicios externos, salvo las letras de Google Fonts.
