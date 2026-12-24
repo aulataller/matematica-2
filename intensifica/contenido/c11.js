@@ -5,7 +5,7 @@ const el = (cx, cy, rx, ry, c = '') => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}
 const cil = (cx, y, r, h, e = r * .28) => el(cx, y + h, r, e, 'g') + `<path class="nada" d="M${cx - r} ${y}V${y + h}M${cx + r} ${y}V${y + h}"/>` + el(cx, y, r, e, 'nada');
 const cono = (cx, y, r, h, e = r * .28) => el(cx, y + h, r, e, 'g') + L(cx - r, y + h, cx, y) + L(cx + r, y + h, cx, y);
 return {
-  num: 11, titulo: 'Pirámides, cuerpos redondos y espacio', corto: 'pirámides y cuerpos redondos',
+  num: 11, titulo: 'Cuerpos geométricos: volumen, rectas y planos', corto: 'pirámides y cuerpos redondos',
   mapa: [['cilindro', 'espacio'], ['piramide'], ['cono', 'esfera']],
   fuera: 'Quedan en el libro las pruebas de los volúmenes (secciones 2.1 a 2.3 y 4, páginas 141 a 143 y 146), la recta perpendicular a un plano (sección 5.1, página 149) y los cuerpos con más de un tipo de caras (sección 6, páginas 150 a 152), con el video "Cómo nace una pelota".',
   previo: 'Este capítulo usa el <a href="#10/area">área del círculo</a> y los <a href="#10/arcos">sectores</a> (capítulo 10), el volumen del prisma (Matemática 1, capítulo 11) y Pitágoras (capítulo 4).',
@@ -211,7 +211,7 @@ return {
       ]
     },
     {
-      id: 'cono', t: 'El cono', sec: 'Sección 3', pag: '144 a 146', antes: ['piramide'],
+      id: 'cono', t: 'Volumen y área del cono', sec: 'Sección 3', pag: '144 a 146', antes: ['piramide'],
       meta: 'Calcular el volumen de un cono, su generatriz y su costado.',
       esencial: [
         ['El cono ocupa un tercio del cilindro de igual base y altura.', m(`V = ${fr('πr²h', 3)}`)],
@@ -276,7 +276,7 @@ return {
       ]
     },
     {
-      id: 'esfera', t: 'La esfera', sec: 'Sección 4', pag: '146 a 148', antes: ['piramide'],
+      id: 'esfera', t: 'Volumen y superficie de la esfera', sec: 'Sección 4', pag: '146 a 148', antes: ['piramide'],
       meta: 'Calcular el volumen y la superficie de una esfera.',
       esencial: [
         ['Media esfera ocupa dos tercios del cilindro de igual radio y altura r.', 'Es el cilindro menos un cono.'],

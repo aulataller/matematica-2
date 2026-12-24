@@ -2,7 +2,7 @@
 CAPS[8] = (() => {
 const raya = (a, b, k = 1) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, l = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / l, uy = (b[1] - a[1]) / l; let z = ''; for (let i = 0; i < k; i++) { const s = (i - (k - 1) / 2) * 5; z += L(+(mx + ux * s - uy * 6).toFixed(1), +(my + uy * s + ux * 6).toFixed(1), +(mx + ux * s + uy * 6).toFixed(1), +(my + uy * s - ux * 6).toFixed(1)); } return z; };
 return {
-  num: 8, titulo: 'Cuadriláteros: lo que dicen las diagonales', corto: 'cuadriláteros y diagonales',
+  num: 8, titulo: 'Cuadriláteros: propiedades, construcción y áreas', corto: 'cuadriláteros y diagonales',
   mapa: [['reconocer', 'datos', 'deslizar'], ['diagonales', 'barrilete']],
   fuera: 'Quedan en el libro las pruebas de los criterios (secciones 1.1 a 1.3, páginas 99 y 100), la vuelta de deslizar un vértice (sección 4.1, página 107) y cómo transformar una figura en otra de igual área (sección 4.3, página 109).',
   previo: 'Este capítulo usa los ángulos entre paralelas, la congruencia y la mediatriz (Matemática 1, capítulo 10), las áreas (Matemática 1, capítulo 11) y Pitágoras (capítulo 4).',
@@ -215,7 +215,7 @@ return {
       ]
     },
     {
-      id: 'deslizar', t: 'Deslizar un vértice', sec: 'Sección 4', pag: '106 a 108', antes: [],
+      id: 'deslizar', t: 'Comparación de áreas', sec: 'Sección 4', pag: '106 a 108', antes: [],
       meta: 'Mover un vértice sin cambiar el área y explicar por qué.',
       esencial: [
         ['Si un vértice se mueve por una paralela a la base, el área no cambia.', ''],

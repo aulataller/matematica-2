@@ -7,7 +7,7 @@ const par = (a, b) => `(${n(a)}; ${n(b)})`;
 const s = (a, b) => (a < 0 ? '−' : '') + (b === 1 ? abs(a) : fr(Math.abs(a), b));              // fracción con el signo adelante
 const irr = () => { let a, b; do { a = nz(-7, 7); b = azar(2, 7); } while (mcd(Math.abs(a), b) > 1); return [a, b]; };
 return {
-  num: 6, titulo: 'Función lineal y rectas', corto: 'función lineal y rectas', neg: true,
+  num: 6, titulo: 'Función lineal, rectas y proporcionalidad inversa', corto: 'función lineal y rectas', neg: true,
   mapa: [['recta', 'inversa'], ['puntos'], ['paralelas', 'grafico']],
   fuera: 'Quedan en el libro la prueba de que por dos puntos pasa una sola función lineal (sección 1.1, página 71), la del ángulo recto (sección 3, página 76) y la simetría del gráfico de la proporcionalidad inversa (sección 5.1, páginas 80 y 81).',
   previo: 'Este capítulo usa las <a href="#5/soluciones">ecuaciones</a> y las <a href="#5/inecuaciones">inecuaciones</a> (capítulo 5), y la proporcionalidad de Matemática 1 (capítulos 7 y 9).',

@@ -7,10 +7,10 @@ const t36 = (en, rot) => { const k = 18, x0 = 116, y0 = 36; let s = T(x0 + 54, 1
 // Árbol de dos etapas con fracciones [num, den]
 const arbol = (a, b, [r, z]) => { const h = 176, q = (x, y, t) => T(x, y + 5, t, 'f'), t = a + b; return svg(340, h, C(16, 88, 3.5, 'n') + L(20, 88, 104, 44) + L(20, 88, 104, 132) + q(128, 44, r) + q(128, 132, z) + L(152, 44, 246, 22) + L(152, 44, 246, 66) + L(152, 132, 246, 110) + L(152, 132, 246, 154) + q(272, 22, r) + q(272, 66, z) + q(272, 110, r) + q(272, 154, z) + frs(50, 46, a, t) + frs(50, 122, b, t) + frs(190, 11, a - 1, t - 1) + frs(190, 70, b, t - 1) + frs(190, 100, a, t - 1) + frs(190, 158, b - 1, t - 1), 'Árbol de dos etapas sacando sin devolver'); };
 return {
-  num: 14, titulo: 'Probabilidad: contar, sumar y multiplicar chances', corto: 'probabilidad',
+  num: 14, titulo: 'Probabilidad: unión, etapas y frecuencia relativa', corto: 'probabilidad',
   mapa: [['sorteos', 'union', 'independientes'], ['sindevolver', 'muchos']],
   fuera: 'Quedan en el libro por qué sin orden los pares de dos dados no tienen la misma probabilidad (sección 1, página 176), el conteo de secuencias con muchas tiradas (sección 4.2, página 181) y cómo decidir si un dado está cargado (sección 4.3, página 182).',
-  previo: 'Este capítulo usa los <a href="#13/grupos">grupos sin orden</a> (capítulo 13) y la probabilidad de Matemática 1 (capítulo 14).',
+  previo: 'Este capítulo usa los <a href="#13/grupos">combinaciones</a> (capítulo 13) y la probabilidad de Matemática 1 (capítulo 14).',
   pregunta: 'en un curso de 25 se sortean 2 entradas. ¿Qué probabilidad hay de que vaya al menos uno de dos amigos?',
 
   temas: [
@@ -205,7 +205,7 @@ return {
       ]
     },
     {
-      id: 'sindevolver', t: 'Sacar sin devolver', sec: 'Sección 3.1', pag: '179 a 181', antes: ['independientes'],
+      id: 'sindevolver', t: 'Extracciones sin devolución', sec: 'Sección 3.1', pag: '179 a 181', antes: ['independientes'],
       meta: 'Usar un árbol cuando lo primero cambia lo que queda.',
       esencial: [
         ['Al sacar sin devolver, cambia lo que queda.', 'Hay uno menos en total y, quizás, uno menos del que buscás.'],

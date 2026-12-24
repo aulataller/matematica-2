@@ -6,7 +6,7 @@ const med = fr(1, 2), ter = fr(1, 3), el = (a, k) => `${typeof a === 'number' ? 
 const nocuad = (a, b) => { let k; do k = azar(a, b); while (Number.isInteger(Math.sqrt(k))); return k; };
 const fraq = () => { let a, b; do { a = azar(1, 9); b = azar(2, 9); } while (mcd(a, b) > 1); return [a, b]; };
 return {
-  num: 4, titulo: 'Raíces e irracionales: lados que ninguna fracción mide', corto: 'raíces e irracionales', neg: true,
+  num: 4, titulo: 'Raíces, irracionales y teorema de Pitágoras', corto: 'raíces e irracionales', neg: true,
   mapa: [['raices'], ['irracionales', 'propiedades'], ['recta', 'medio']],
   fuera: `Quedan en el libro las pruebas de que ${m(raiz(2))} y las demás raíces no son fracciones (secciones 3 y 4, páginas 43 a 46) y el exponente ${fr(3, 2)} (sección 6, página 50).`,
   previo: 'Este capítulo usa los <a href="#3/primos">primos</a> y los <a href="#3/fraccion">decimales periódicos</a> (capítulo 3), y el teorema de Pitágoras de Matemática 1 (capítulo 12).',
