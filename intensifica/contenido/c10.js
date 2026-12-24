@@ -501,3 +501,4 @@ CAPS[10].resumen = {
   ]
 };
 CAPS[10].figs = { longitud: 0, puntos: 0, encerrar: 0, area: 0, arcos: 0, angulos: 0 };
+mover(10, 'angulos', 'inscripto', 'Mover el vértice');

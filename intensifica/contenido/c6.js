@@ -645,3 +645,5 @@ CAPS[6].resumen = {
   ]
 };
 CAPS[6].figs = { recta: 0, puntos: 0, paralelas: 1, grafico: 1, inversa: 1, hiperbola: 1, funcion: 2, modulo: 1 };
+mover(6, 'recta', 'recta', 'Mover la recta');
+mover(6, 'modulo', 'valor-absoluto', 'Mover la V');

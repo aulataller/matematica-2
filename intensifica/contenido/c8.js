@@ -415,3 +415,4 @@ CAPS[8].resumen = {
   ]
 };
 CAPS[8].figs = { reconocer: 0, diagonales: 0, datos: 1, deslizar: 0, barrilete: 0 };
+mover(8, 'diagonales', 'paralelogramo', 'Mover el paralelogramo');

@@ -497,3 +497,4 @@ CAPS[11].resumen = {
   ]
 };
 CAPS[11].figs = { cilindro: 2, espacio: 0, piramide: 0, cono: 1, esfera: 0, cortes: 2 };
+mover(11, 'cortes', 'cortes', 'Mover el plano');
