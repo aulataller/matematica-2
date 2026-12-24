@@ -9,13 +9,13 @@ const dos = k => String(k).padStart(2, '0');
 return {
   num: 3, titulo: 'Primos y decimales: períodos, densidad y redondeo', corto: 'decimales periódicos y error',
   mapa: [['primos', 'error'], ['exacto'], ['fraccion'], ['nueves']],
-  fuera: 'Queda en el libro la prueba de que un denominador con otros primos no da decimal exacto (sección 2, páginas 30 y 31).',
+  fuera: 'Queda en el libro la prueba de que un denominador con otros primos no da decimal exacto (sección 2, páginas 31 y 32).',
   previo: 'Este capítulo usa la <a href="#1/orden">recta de los racionales</a> (capítulo 1), y los primos y las fracciones de Matemática 1 (capítulos 2, 3 y 5).',
   pregunta: '¿todo decimal que se repite es una fracción? ¿Y 0,999…, qué número es?',
 
   temas: [
     {
-      id: 'primos', t: 'Primos y fracciones irreducibles', sec: 'Sección 1', pag: '29 y 30', antes: [],
+      id: 'primos', t: 'Primos y fracciones irreducibles', sec: 'Sección 1', pag: '30 y 31', antes: [],
       meta: 'Descomponer un número en primos y simplificar una fracción hasta el final.',
       esencial: [
         ['Todo número mayor que 1 es un producto de primos.', m(`90 = 2 × ${pot(3, 2)} × 5`)],
@@ -86,7 +86,7 @@ return {
       ]
     },
     {
-      id: 'error', t: 'Redondear y acotar', sec: 'Sección 6', pag: '36 y 37', antes: [],
+      id: 'error', t: 'Redondear y acotar', sec: 'Sección 6', pag: '36 a 38', antes: [],
       meta: 'Decir entre qué valores está una medida redondeada, y una cuenta hecha con ella.',
       esencial: [
         ['Un redondeo esconde una franja.', `"5,3 redondeado a décimas" quiere decir ${m(`5,25 ≤ ${A} < 5,35`)}.`],
@@ -153,7 +153,7 @@ return {
       ]
     },
     {
-      id: 'exacto', t: '¿Exacto o periódico?', sec: 'Sección 2', pag: '30 y 31', antes: ['primos'],
+      id: 'exacto', t: '¿Exacto o periódico?', sec: 'Sección 2', pag: '31 y 32', antes: ['primos'],
       meta: 'Saber cómo es el decimal de una fracción sin hacer la división.',
       esencial: [
         ['Toda fracción da un decimal exacto o periódico.', `${m(`${fr(3, 8)} = 0,375`)} termina. ${m(`${fr(2, 3)} = ${per('0,666')}`)} se repite.`],
@@ -221,7 +221,7 @@ return {
       ]
     },
     {
-      id: 'fraccion', t: 'De decimal periódico a fracción', sec: 'Sección 3', pag: '32 y 33', antes: ['exacto'],
+      id: 'fraccion', t: 'De decimal periódico a fracción', sec: 'Sección 3', pag: '33 y 34', antes: ['exacto'],
       meta: 'Encontrar la fracción de un decimal que se repite.',
       esencial: [
         ['La idea: buscar dos múltiplos con la misma cola.', 'Al restarlos, la cola se va.'],
@@ -286,7 +286,7 @@ return {
       ]
     },
     {
-      id: 'nueves', t: '0,999… y densidad de los racionales', sec: 'Secciones 4 y 5', pag: '33 a 36', antes: ['fraccion'],
+      id: 'nueves', t: '0,999… y densidad de los racionales', sec: 'Secciones 4 y 5', pag: '34 a 36', antes: ['fraccion'],
       meta: 'Explicar por qué 0,999… es 1 y por qué un racional no tiene siguiente.',
       esencial: [
         [`${m(`${per('0,999')} = 1`)}`, 'Son dos escrituras del mismo número.'],

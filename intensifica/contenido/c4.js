@@ -8,13 +8,13 @@ const fraq = () => { let a, b; do { a = azar(1, 9); b = azar(2, 9); } while (mcd
 return {
   num: 4, titulo: 'Raíces, irracionales y teorema de Pitágoras', corto: 'raíces e irracionales', neg: true,
   mapa: [['raices'], ['irracionales', 'propiedades'], ['recta', 'medio']],
-  fuera: `Quedan en el libro las pruebas de que ${m(raiz(2))} y las demás raíces no son fracciones (secciones 3 y 4, páginas 43 a 46) y el exponente ${fr(3, 2)} (sección 6, página 50).`,
+  fuera: `Quedan en el libro las pruebas de que ${m(raiz(2))} y las demás raíces no son fracciones (secciones 3 y 4, páginas 44 a 46) y el exponente ${fr(3, 2)} (sección 6, página 52).`,
   previo: 'Este capítulo usa los <a href="#3/primos">primos</a> y los <a href="#3/fraccion">decimales periódicos</a> (capítulo 3), y el teorema de Pitágoras de Matemática 1 (capítulo 12).',
   pregunta: 'hay cuadrados de área 1, 2, 3, y así hasta 20. ¿Para cuáles el lado es una fracción?',
 
   temas: [
     {
-      id: 'raices', t: 'Raíz cuadrada y raíz cúbica', sec: 'Sección 1', pag: '40 a 42', antes: [],
+      id: 'raices', t: 'Raíz cuadrada y raíz cúbica', sec: 'Sección 1', pag: '41 y 42', antes: [],
       meta: 'Calcular raíces y saber cuántas soluciones tiene una ecuación con un cuadrado o un cubo.',
       esencial: [
         [`${m(raiz(A))} es el número que no es negativo y cuyo cuadrado es ${A}.`, `${m(`${raiz(36)} = 6`)}, aunque ${m(`${q(-6)} = 36`)} también.`],
@@ -78,7 +78,7 @@ return {
       ]
     },
     {
-      id: 'propiedades', t: 'Propiedades de la raíz', sec: 'Sección 2', pag: '42 y 43', antes: ['raices'],
+      id: 'propiedades', t: 'Propiedades de la raíz', sec: 'Sección 2', pag: '43 y 44', antes: ['raices'],
       meta: 'Saber cuándo se puede repartir una raíz y usarlo para simplificar.',
       esencial: [
         ['La raíz se reparte en un producto.', m(`${raiz('4 × 49')} = ${raiz(4)} × ${raiz(49)} = 14`)],
@@ -142,7 +142,7 @@ return {
       ]
     },
     {
-      id: 'irracionales', t: '¿Fracción o irracional?', sec: 'Secciones 3, 4 y 5', pag: '43 a 46', antes: ['raices'],
+      id: 'irracionales', t: '¿Fracción o irracional?', sec: 'Secciones 3, 4 y 5', pag: '44 a 47', antes: ['raices'],
       meta: 'Reconocer números irracionales por su raíz o por su decimal.',
       esencial: [
         ['Un irracional es un número de la recta que no es una fracción.', ''],
@@ -209,7 +209,7 @@ return {
       ]
     },
     {
-      id: 'recta', t: 'Raíces en la recta', sec: 'Sección 5', pag: '46 a 48', antes: ['irracionales'],
+      id: 'recta', t: 'Raíces en la recta', sec: 'Sección 5', pag: '47 a 49', antes: ['irracionales'],
       meta: 'Construir una raíz con Pitágoras y encerrarla entre decimales.',
       esencial: [
         ['En un triángulo rectángulo, los cuadrados de los catetos suman el de la hipotenusa.', m(`${q('<i>c</i>')} = ${q(A)} + ${q(B)}`)],
@@ -276,7 +276,7 @@ return {
       ]
     },
     {
-      id: 'medio', t: 'Exponentes un medio y un tercio', sec: 'Sección 6', pag: '49 a 51', antes: ['propiedades'],
+      id: 'medio', t: 'Exponentes un medio y un tercio', sec: 'Sección 6', pag: '51 a 53', antes: ['propiedades'],
       meta: 'Entender por qué un exponente fraccionario es una raíz.',
       esencial: [
         ['Exponente un medio es la raíz cuadrada.', m(`${el(49, med)} = ${raiz(49)} = 7`)],

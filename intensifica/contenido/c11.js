@@ -7,13 +7,13 @@ const cono = (cx, y, r, h, e = r * .28) => el(cx, y + h, r, e, 'g') + L(cx - r, 
 return {
   num: 11, titulo: 'Cuerpos geométricos: volumen, rectas y planos', corto: 'pirámides y cuerpos redondos',
   mapa: [['cilindro', 'espacio'], ['piramide'], ['cono', 'esfera']],
-  fuera: 'Quedan en el libro las pruebas de los volúmenes (secciones 2.1 a 2.3 y 4, páginas 141 a 143 y 146), la recta perpendicular a un plano (sección 5.1, página 149) y los cuerpos con más de un tipo de caras (sección 6, páginas 150 a 152), con el video "Cómo nace una pelota".',
+  fuera: 'Quedan en el libro las pruebas de los volúmenes (secciones 2.1 a 2.3 y 4, páginas 151 a 154, 156 y 157), la recta perpendicular a un plano (sección 5.1, página 160) y los cuerpos con más de un tipo de caras (sección 6, páginas 162 a 164), con el video "Cómo nace una pelota".',
   previo: 'Este capítulo usa el <a href="#10/area">área del círculo</a> y los <a href="#10/arcos">sectores</a> (capítulo 10), el volumen del prisma (Matemática 1, capítulo 11) y Pitágoras (capítulo 4).',
   pregunta: 'un cucurucho y un vaso cilíndrico tienen la misma boca y la misma altura. ¿Cuántos cucuruchos llenan el vaso?',
 
   temas: [
     {
-      id: 'cilindro', t: 'Pilas y cilindros', sec: 'Sección 1', pag: '139 a 141', antes: [],
+      id: 'cilindro', t: 'Pilas y cilindros', sec: 'Sección 1', pag: '149 a 151', antes: [],
       meta: 'Calcular el volumen de un cilindro y la superficie de su costado.',
       esencial: [
         ['Inclinar una pila no cambia su volumen.', 'Tiene las mismas capas. La altura se mide en vertical.'],
@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'espacio', t: 'Rectas en el espacio', sec: 'Sección 5', pag: '148 a 150', antes: [],
+      id: 'espacio', t: 'Rectas en el espacio', sec: 'Sección 5', pag: '159 a 161', antes: [],
       meta: 'Decidir si dos rectas se cortan, son paralelas o son alabeadas.',
       esencial: [
         ['En el espacio, dos rectas distintas se cortan, son paralelas o son alabeadas.', ''],
@@ -147,7 +147,7 @@ return {
       ]
     },
     {
-      id: 'piramide', t: 'Volumen de la pirámide', sec: 'Sección 2', pag: '141 a 144', antes: ['cilindro'],
+      id: 'piramide', t: 'Volumen de la pirámide', sec: 'Sección 2', pag: '151 a 154', antes: ['cilindro'],
       meta: 'Calcular el volumen de una pirámide y explicar de dónde sale el tercio.',
       esencial: [
         ['Un cubo se parte en tres pirámides iguales.', 'Cada una es un tercio.'],
@@ -211,7 +211,7 @@ return {
       ]
     },
     {
-      id: 'cono', t: 'Volumen y área del cono', sec: 'Sección 3', pag: '144 a 146', antes: ['piramide'],
+      id: 'cono', t: 'Volumen y área del cono', sec: 'Sección 3', pag: '154 a 156', antes: ['piramide'],
       meta: 'Calcular el volumen de un cono, su generatriz y su costado.',
       esencial: [
         ['El cono ocupa un tercio del cilindro de igual base y altura.', m(`V = ${fr('πr²h', 3)}`)],
@@ -276,7 +276,7 @@ return {
       ]
     },
     {
-      id: 'esfera', t: 'Volumen y superficie de la esfera', sec: 'Sección 4', pag: '146 a 148', antes: ['piramide'],
+      id: 'esfera', t: 'Volumen y superficie de la esfera', sec: 'Sección 4', pag: '156 a 158', antes: ['piramide'],
       meta: 'Calcular el volumen y la superficie de una esfera.',
       esencial: [
         ['Media esfera ocupa dos tercios del cilindro de igual radio y altura r.', 'Es el cilindro menos un cono.'],
