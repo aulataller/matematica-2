@@ -7,7 +7,7 @@ const irr = (a1, a2, b1, b2) => { let a, b; do { a = azar(a1, a2); b = azar(b1, 
 return {
   num: 1, titulo: 'Números racionales: orden, operaciones e inverso', corto: 'números racionales', neg: true,
   mapa: [['orden'], ['suma', 'producto'], ['desigualdad', 'division']],
-  fuera: 'Quedan en el libro la prueba de la distributividad (sección 3.1, página 12), el producto de dos desigualdades (sección 3.2, página 13) y el secreto del Conejo (sección 4.2, página 16).',
+  fuera: 'Quedan en el libro la prueba de la distributividad (sección 3.1, página 11), el producto de dos desigualdades (sección 3.2, página 13) y el secreto del Conejo (sección 4.2, página 16).',
   previo: 'Este capítulo usa los enteros y las fracciones de Matemática 1 (capítulos 4 y 5).',
   pregunta: 'una máquina multiplica por un número. ¿Existe otra que deshaga siempre lo que hace?',
 
@@ -149,7 +149,7 @@ return {
       ]
     },
     {
-      id: 'producto', t: 'Multiplicar', sec: 'Sección 3', pag: '10 a 12', antes: ['orden'],
+      id: 'producto', t: 'Multiplicar', sec: 'Sección 3', pag: '10 y 11', antes: ['orden'],
       meta: 'Multiplicar racionales y entender qué hace el signo.',
       esencial: [
         ['Numerador por numerador y denominador por denominador.', m(`${s(2, 7)} × ${s(3, 5)} = ${s(6, 35)}`)],
@@ -215,7 +215,7 @@ return {
       ]
     },
     {
-      id: 'desigualdad', t: 'Multiplicar una desigualdad', sec: 'Sección 3.2', pag: '12 a 14', antes: ['producto'],
+      id: 'desigualdad', t: 'Multiplicar una desigualdad', sec: 'Sección 3.2', pag: '12 y 13', antes: ['producto'],
       meta: 'Saber cuándo el orden se conserva y cuándo se da vuelta.',
       esencial: [
         [`${m(`${A} < ${B}`)} quiere decir que ${m(`${B} − ${A}`)} es positivo.`, `${m('−3 < 2')}, porque ${m('2 − (−3) = 5')}.`],

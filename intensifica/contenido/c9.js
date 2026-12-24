@@ -6,13 +6,13 @@ const tales = (k, { ad = '', db = '', ae = '', ec = '', de = '', bc = '' } = {})
 return {
   num: 9, titulo: 'Teorema de Tales y semejanza', corto: 'Tales y semejanza',
   mapa: [['renglones'], ['tales'], ['lado', 'semejantes'], ['medir', 'areas']],
-  fuera: 'Quedan en el libro las pruebas del teorema de Tales con áreas (sección 2, páginas 122 y 123), las construcciones con regla y compás (sección 3.3, páginas 126 a 128) y las cotas de una altura medida con sombras (sección 5, página 133).',
+  fuera: 'Quedan en el libro las pruebas del teorema de Tales con áreas (sección 2, páginas 114 y 115), las construcciones con regla y compás (sección 3.3, páginas 118 y 119) y las cotas de una altura medida con sombras (sección 5, página 124).',
   previo: 'Este capítulo usa los <a href="#8/reconocer">paralelogramos</a> (capítulo 8), las áreas de triángulos y la proporcionalidad de Matemática 1 (capítulos 7 y 11).',
   pregunta: 'tenés una tira de 17 cm y una hoja de renglones. ¿Se puede dividir en 5 partes iguales sin medir?',
 
   temas: [
     {
-      id: 'renglones', t: 'Rectas paralelas y segmentos proporcionales', sec: 'Sección 1', pag: '121 y 122', antes: [],
+      id: 'renglones', t: 'Rectas paralelas y segmentos proporcionales', sec: 'Sección 1', pag: '113 y 114', antes: [],
       meta: 'Partir un segmento en partes iguales o en una razón dada, sin medir.',
       esencial: [
         ['Las paralelas a igual distancia cortan partes iguales.', 'Sirve cualquier inclinación.'],
@@ -77,7 +77,7 @@ return {
       ]
     },
     {
-      id: 'tales', t: 'El teorema de Tales', sec: 'Sección 2', pag: '122 a 124', antes: ['renglones'],
+      id: 'tales', t: 'El teorema de Tales', sec: 'Sección 2', pag: '114 a 116', antes: ['renglones'],
       meta: 'Calcular un tramo que falta cuando hay una paralela a un lado.',
       esencial: [
         ['Una paralela a un lado corta los otros dos en la misma razón.', ''],
@@ -143,7 +143,7 @@ return {
       ]
     },
     {
-      id: 'lado', t: 'El tercer lado en el teorema de Tales', sec: 'Secciones 3.1, 3.2 y 3.4', pag: '125 a 129', antes: ['tales'],
+      id: 'lado', t: 'El tercer lado en el teorema de Tales', sec: 'Secciones 3.1, 3.2 y 3.4', pag: '116, 117, 119 y 120', antes: ['tales'],
       meta: 'Calcular el segmento paralelo y usar los puntos medios.',
       esencial: [
         ['El segmento paralelo guarda la misma razón.', m(`${fr('AD', 'AB')} = ${fr('AE', 'AC')} = ${fr('DE', 'BC')}`)],
@@ -207,7 +207,7 @@ return {
       ]
     },
     {
-      id: 'semejantes', t: 'Triángulos semejantes', sec: 'Sección 4', pag: '129 a 132', antes: ['tales'],
+      id: 'semejantes', t: 'Triángulos semejantes', sec: 'Sección 4', pag: '121 a 123', antes: ['tales'],
       meta: 'Reconocer si dos triángulos son semejantes y calcular lados.',
       esencial: [
         ['Dos figuras son semejantes si una es la otra ampliada o reducida.', 'Los ángulos son iguales y los lados se multiplican por un mismo número, la razón.'],
@@ -274,7 +274,7 @@ return {
       ]
     },
     {
-      id: 'medir', t: 'Aplicaciones de la semejanza: alturas', sec: 'Sección 5', pag: '132 y 133', antes: ['semejantes'],
+      id: 'medir', t: 'Aplicaciones de la semejanza: alturas', sec: 'Sección 5', pag: '123 y 124', antes: ['semejantes'],
       meta: 'Calcular una altura con sombras.',
       esencial: [
         ['Los rayos del Sol llegan casi paralelos.', 'A la misma hora forman el mismo ángulo con el suelo.'],
@@ -339,7 +339,7 @@ return {
       ]
     },
     {
-      id: 'areas', t: 'Áreas al ampliar', sec: 'Sección 5.1', pag: '133 y 134', antes: ['semejantes'],
+      id: 'areas', t: 'Áreas al ampliar', sec: 'Sección 5.1', pag: '124 y 125', antes: ['semejantes'],
       meta: 'Saber qué pasa con el perímetro y con el área al ampliar una figura.',
       esencial: [
         ['Si los lados se multiplican por 3, el perímetro también.', ''],
