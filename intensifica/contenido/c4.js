@@ -5,9 +5,11 @@ const q = a => pot(a, 2), cu = a => pot(a, 3);
 const med = fr(1, 2), ter = fr(1, 3), el = (a, k) => `${typeof a === 'number' ? p(a) : a}<sup>${k}</sup>`;
 const nocuad = (a, b) => { let k; do k = azar(a, b); while (Number.isInteger(Math.sqrt(k))); return k; };
 const fraq = () => { let a, b; do { a = azar(1, 9); b = azar(2, 9); } while (mcd(a, b) > 1); return [a, b]; };
+const y = '<i>y</i>', par = (a, b) => `(${n(a)}; ${n(b)})`;
+const ec = (a, b, r2) => m(`${q(`(${x}${mas(-a)})`)} + ${q(`(${y}${mas(-b)})`)} = ${n(r2)}`);   // circunferencia de centro (a; b)
 return {
   num: 4, titulo: 'Raíces, irracionales y teorema de Pitágoras', corto: 'raíces e irracionales', neg: true,
-  mapa: [['raices'], ['irracionales', 'propiedades'], ['recta', 'medio']],
+  mapa: [['raices'], ['irracionales', 'propiedades'], ['recta', 'medio'], ['distancia']],
   fuera: `Quedan en el libro las pruebas de que ${m(raiz(2))} y las demás raíces no son fracciones (secciones 3 y 4, páginas 44 a 46) y el exponente ${fr(3, 2)} (sección 6, página 52).`,
   previo: 'Este capítulo usa los <a href="#3/primos">primos</a> y los <a href="#3/fraccion">decimales periódicos</a> (capítulo 3), y el teorema de Pitágoras de Matemática 1 (capítulo 12).',
   pregunta: 'hay cuadrados de área 1, 2, 3, y así hasta 20. ¿Para cuáles el lado es una fracción?',
@@ -338,6 +340,75 @@ return {
           mirar: ['Usa la potencia de una potencia.', 'Comprueba con el cuadrado.']
         }
       ]
+    },
+    {
+      id: 'distancia', t: 'Distancia y circunferencia', sec: 'Sección 5.1', pag: '49 y 50', antes: ['recta'],
+      meta: 'Calcular la distancia entre dos puntos y reconocer la ecuación de una circunferencia.',
+      esencial: [
+        ['De un punto a otro se avanza en horizontal y en vertical.', 'Esos tramos son los catetos de un triángulo rectángulo.'],
+        ['La distancia es la hipotenusa.', 'Se calcula con Pitágoras.'],
+        ['Cada cateto es una diferencia de coordenadas.', 'No importa cuál se resta de cuál, porque se eleva al cuadrado.'],
+        ['En una circunferencia, todos los puntos están a la misma distancia del centro.', `Con centro en el origen y radio 10: ${m(`${q(x)} + ${q(y)} = 100`)}.`],
+        ['Con ≤ en lugar de =, es el círculo entero.', '']
+      ],
+      fig: () => ejes({ ex: [-4, 6, 2], ey: [-2, 8, 2], igual: true, rectas: [[-2, -1, 4, -1, 'eje'], [4, -1, 4, 7, 'eje'], [-2, -1, 4, 7, 'gr']], puntos: [[-2, -1, 'A', -9, 4], [4, 7, 'B', 9, -4]], textos: [[1.6, -1.8, '6'], [4.6, 3, '8'], [.5, 3.6, 'd']], nx: 'x', ny: 'y', rot: 'Segmento de A = (−2; −1) a B = (4; 7), con catetos de 6 y 8' }),
+      ejemplo: {
+        t: 'Calcular la distancia de (−2; −1) a (4; 7)',
+        pasos: [
+          ['4 − (−2) = 6', 'Diferencia de las primeras coordenadas: el cateto horizontal.'],
+          ['7 − (−1) = 8', 'Diferencia de las segundas: el cateto vertical.'],
+          [`${q('<i>d</i>')} = ${q(6)} + ${q(8)} = 100`, 'Pitágoras.'],
+          ['<i>d</i> = 10', 'Una distancia es positiva.']
+        ]
+      },
+      cuidado: 'La distancia no es la suma de los dos tramos. De A a B, en línea recta, hay 10 y no 14.',
+      videos: [['distancia-entre-puntos', 'La distancia entre dos puntos']],
+      ej: [
+        {
+          tipo: 'num', ini: [-3, 2, 8, -6, 10], rnd: () => { const [a, b, c] = elegir([3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [4, 3, 5], [12, 5, 13]); return [azar(-6, 4), azar(-6, 4), a * elegir(1, -1), b * elegir(1, -1), c]; },
+          make: (a, b, u, v, c) => ({
+            q: `¿Qué distancia hay entre ${m(par(a, b))} y ${m(par(a + u, b + v))}?`, r: c,
+            pistas: ['¿Cuánto cambia cada coordenada?', `Los catetos miden ${abs(u)} y ${abs(v)}.`],
+            err: [[Math.abs(u) + Math.abs(v), 'Sumaste los tramos. En línea recta hay menos: usá Pitágoras.'], [c * c, 'Ese es el cuadrado de la distancia. Falta la raíz.']],
+            por: `${m(`${q(Math.abs(u))} + ${q(Math.abs(v))} = ${c * c}`)}, y su raíz es ${c}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [2, -3, 7, 1], rnd: () => { let l; do l = [azar(-5, 6), azar(-5, 6), azar(-5, 6), azar(-5, 6)]; while (l[0] === l[2] || l[1] === l[3] || Number.isInteger(Math.hypot(l[0] - l[2], l[1] - l[3]))); return l; },
+          make: (a, b, c, d) => {
+            const r = (a - c) ** 2 + (b - d) ** 2; return {
+              q: `La distancia entre ${m(par(a, b))} y ${m(par(c, d))} es ${m(raiz('?'))}. ¿Qué número va adentro?`, r,
+              pistas: ['Restá las primeras coordenadas y las segundas.', m(`${q(Math.abs(a - c))} + ${q(Math.abs(b - d))}`)],
+              err: [[(a + c) ** 2 + (b + d) ** 2, 'Sumaste las coordenadas. Para saber cuánto cambian, se restan.'], [Math.abs(a - c) + Math.abs(b - d), 'Falta elevar cada diferencia al cuadrado.']].filter(e => e[0] !== r),
+              por: `${m(`${q(Math.abs(a - c))} + ${q(Math.abs(b - d))} = ${r}`)}.`
+            };
+          }
+        },
+        {
+          tipo: 'op', ini: [10, 7, 7], rnd: () => { const [a, b, r] = elegir([6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]), t = azar(-1, 1) * azar(1, 2); return [r, a * elegir(1, -1), b + t]; },
+          make: (r, a, b) => {
+            const s = a * a + b * b, ok = s === r * r ? 0 : s < r * r ? 1 : 2, d = `${m(`${q(a)} + ${q(b)} = ${s}`)}${s === r * r ? '' : ` ${s < r * r ? 'es menor' : 'es mayor'} que ${r * r}`}.`; return {
+              q: `Una circunferencia tiene ecuación ${m(`${q(x)} + ${q(y)} = ${r * r}`)}. ¿Dónde está el punto ${m(par(a, b))}?`, ok, ops: ['En la circunferencia', 'Adentro', 'Afuera'],
+              pistas: ['Reemplazá las dos coordenadas.', `Compará el resultado con ${r * r}.`],
+              err: [0, 1, 2].filter(i => i !== ok).map(i => [i, d]), por: d
+            };
+          }
+        },
+        {
+          tipo: 'op', ini: [3, -2, 7], rnd: () => { const s = () => elegir(-1, 1) * azar(1, 8); return [s(), s(), azar(3, 9)]; },
+          make: (a, b, r) => ({
+            q: `¿Qué ecuación tiene la circunferencia de centro ${m(par(a, b))} y radio ${r}?`, ok: 1, ops: [ec(-a, -b, r * r), ec(a, b, r * r), ec(a, b, r)],
+            pistas: ['Es la distancia al centro, elevada al cuadrado.', `Con ${x} igual a ${n(a)}, el primer paréntesis tiene que valer 0.`],
+            err: [[0, `Ese centro es ${par(-a, -b)}. Con las coordenadas del centro, los paréntesis tienen que dar 0.`], [2, 'Del otro lado va el radio al cuadrado.']],
+            por: `Con el centro, los dos paréntesis dan 0. El radio va al cuadrado: ${r * r}.`
+          })
+        },
+        {
+          tipo: 'txt', q: 'En un mapa cuadriculado en kilómetros, una antena está en (2; 3) y alcanza hasta 13 km. ¿Llega a una casa que está en (−3; −8)? Explicá cómo lo decidís sin calcular una raíz.',
+          modelo: `Sí. Las coordenadas cambian 5 y 11. El cuadrado de la distancia es ${m('25 + 121 = 146')}, y ${m('13² = 169')}. Como 146 es menor que 169, la casa está a menos de 13 km.`,
+          mirar: ['Calcula las dos diferencias.', 'Compara los cuadrados.']
+        }
+      ]
     }
   ],
 
@@ -351,7 +422,9 @@ return {
     { t: 'recta', q: `¿Entre qué enteros está ${m(raiz(55))}?`, ok: 0, ops: ['Entre 7 y 8', 'Entre 27 y 28', 'Entre 49 y 64'], err: { 1: 'Esa es la mitad de 55.', 2: 'Esos son los cuadrados. La raíz está entre sus lados.' } },
     { t: 'recta', q: 'Los catetos miden 1 cm y 5 cm. ¿Cuánto mide la hipotenusa?', ok: 1, ops: ['6 cm', m(`${raiz(26)} cm`), '26 cm'], err: { 0: 'Sumaste los catetos. Se suman los cuadrados.', 2: '26 es el cuadrado de la hipotenusa.' } },
     { t: 'medio', q: `¿Cuánto es ${m(el(144, med))}?`, ok: 2, ops: ['72', fr(1, 144), '12'], err: { 0: 'Es la mitad. El exponente un medio es la raíz cuadrada.', 1: 'Eso es el exponente −1.' } },
-    { t: 'medio', q: `¿Cuánto es ${m(el(27, ter))}?`, ok: 0, ops: ['3', '9', '81'], err: { 1: 'Es la tercera parte. Buscá un número cuyo cubo sea 27.', 2: 'Multiplicaste por 3.' } }
+    { t: 'medio', q: `¿Cuánto es ${m(el(27, ter))}?`, ok: 0, ops: ['3', '9', '81'], err: { 1: 'Es la tercera parte. Buscá un número cuyo cubo sea 27.', 2: 'Multiplicaste por 3.' } },
+    { t: 'distancia', q: `¿Qué distancia hay entre ${m('(0; 0)')} y ${m('(8; 6)')}?`, ok: 1, ops: ['14', '10', '100'], err: { 0: 'Sumaste los dos tramos. En línea recta hay menos.', 2: 'Ese es el cuadrado de la distancia. Falta la raíz.' } },
+    { t: 'distancia', q: `¿Qué punto está en la circunferencia ${m(`${q(x)} + ${q(y)} = 169`)}?`, ok: 2, ops: [m('(6; 7)'), m('(13; 13)'), m('(5; 12)')], err: { 0: 'Las coordenadas suman 13, pero sus cuadrados dan 85.', 1: 'Sus cuadrados suman 338: queda afuera.' } }
   ],
 
   examen: [
@@ -384,6 +457,11 @@ return {
       temas: ['raices', 'recta', 'propiedades'], q: ['Una mesa cuadrada tiene 1,44 m² de superficie.', ['¿Cuánto mide el lado? ¿Qué solución de la ecuación descartás?', '¿Cuánto mide exactamente la diagonal?', '¿Pasa parada por una puerta de 0,8 m de ancho y 2 m de alto?']],
       res: [`<b>a)</b> ${m(`${q(x)} = 1,44`)}: 1,2 y −1,2. Un lado no es negativo: mide 1,2 m.`, `<b>b)</b> ${m(`${raiz('1,44 + 1,44')} = 1,2 × ${raiz(2)}`)} m.`, '<b>c)</b> Sí, sin contar el grosor de la tabla: de canto, el lado de 1,2 m entra en los 2 m de alto.'],
       si: 'Escribe la diagonal con una raíz.', no: 'Dar solo un valor de calculadora en b.'
+    },
+    {
+      temas: ['distancia'], q: ['En un mapa cuadriculado en kilómetros, un dron despega de (1; 2) y vuela en línea recta hasta (9; 17).', ['¿Cuántos kilómetros vuela?', 'El control funciona hasta 16 km del punto de despegue. ¿Qué ecuación tiene el borde de esa zona?', '¿El dron llega sin perder la señal?']],
+      res: [`<b>a)</b> Avanza 8 y sube 15: ${m(`${raiz('64 + 225')} = 17`)} km.`, `<b>b)</b> ${ec(1, 2, 256)}.`, '<b>c)</b> No: (9; 17) está a 17 km, afuera de la zona. En la ecuación, 289 es mayor que 256.'],
+      si: 'Escribe el centro con los signos correctos.', no: 'Contestar 23 km en a.'
     }
   ]
 };
@@ -413,6 +491,10 @@ CAPS[4].resumen = {
   medio: [
     ['Exponente un medio', 'Es otra manera de escribir la raíz cuadrada.', 'Con base 36 da 6, porque {6^2 = 36}.', '{a} elevado a {[1/2]} es {√(a)}, con {a ≥ 0}.', 'No es la mitad del número.'],
     ['Exponente un tercio', 'Es otra manera de escribir la raíz cúbica.', 'Con base 1.000 da 10. Con base −8 da −2.', '', 'La base puede ser negativa.']
+  ],
+  distancia: [
+    ['Distancia entre dos puntos', 'Fijate cuánto cambia cada coordenada. Esos son los catetos, y la distancia es la hipotenusa.', 'De (−2; −1) a (4; 7) cambian 6 y 8:<br>{d = √(36 + 64) = 10}', '{d^2 = (x_2 − x_1)^2 + (y_2 − y_1)^2}', 'Una distancia es positiva.'],
+    ['Ecuación de la circunferencia', 'Dice que el punto está siempre a la misma distancia del centro.', 'Centro (0; 0) y radio 10:<br>{x^2 + y^2 = 100}', '{(x − a)^2 + (y − b)^2 = r^2}', 'El centro es {(a; b)} y el radio, {r}.']
   ]
 };
-CAPS[4].figs = { raices: 1, recta: 0 };
+CAPS[4].figs = { raices: 1, recta: 0, distancia: 0 };

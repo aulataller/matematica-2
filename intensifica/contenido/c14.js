@@ -8,7 +8,7 @@ const t36 = (en, rot) => { const k = 18, x0 = 116, y0 = 36; let s = T(x0 + 54, 1
 const arbol = (a, b, [r, z]) => { const h = 176, q = (x, y, t) => T(x, y + 5, t, 'f'), t = a + b; return svg(340, h, C(16, 88, 3.5, 'n') + L(20, 88, 104, 44) + L(20, 88, 104, 132) + q(128, 44, r) + q(128, 132, z) + L(152, 44, 246, 22) + L(152, 44, 246, 66) + L(152, 132, 246, 110) + L(152, 132, 246, 154) + q(272, 22, r) + q(272, 66, z) + q(272, 110, r) + q(272, 154, z) + frs(50, 46, a, t) + frs(50, 122, b, t) + frs(190, 11, a - 1, t - 1) + frs(190, 70, b, t - 1) + frs(190, 100, a, t - 1) + frs(190, 158, b - 1, t - 1), 'Árbol de dos etapas sacando sin devolver'); };
 return {
   num: 14, titulo: 'Probabilidad: unión, etapas y frecuencia relativa', corto: 'probabilidad',
-  mapa: [['sorteos', 'union', 'independientes'], ['sindevolver', 'muchos']],
+  mapa: [['sorteos', 'union'], ['independientes'], ['sindevolver', 'muchos'], ['simular']],
   fuera: 'Quedan en el libro por qué sin orden los pares de dos dados no tienen la misma probabilidad (sección 1, página 190), el conteo de secuencias con muchas tiradas (sección 4.2, páginas 195 y 196) y cómo decidir si un dado está cargado (sección 4.3, página 196).',
   previo: 'Este capítulo usa los <a href="#13/grupos">combinaciones</a> (capítulo 13) y la probabilidad de Matemática 1 (capítulo 14).',
   pregunta: 'en un curso de 25 se sortean 2 entradas. ¿Qué probabilidad hay de que vaya al menos uno de dos amigos?',
@@ -334,6 +334,74 @@ return {
           mirar: ['Dice que los sorteos son independientes.', 'Dice que el número no tiene más probabilidad.']
         }
       ]
+    },
+    {
+      id: 'simular', t: 'Simular con cifras al azar', sec: 'Sección 4.4', pag: '197', antes: ['muchos'],
+      meta: 'Imitar un experimento con cifras al azar y estimar una probabilidad.',
+      esencial: [
+        ['Simular es imitar un experimento con cifras elegidas al azar.', 'Sirve cuando repetirlo de verdad lleva mucho tiempo.'],
+        ['Cada cifra del 0 al 9 aparece con probabilidad un décimo.', ''],
+        ['A cada resultado se le dan tantas cifras como pide su probabilidad.', 'Para 0,4 hacen falta 4 cifras de las 10: por ejemplo, 0, 1, 2 y 3.'],
+        ['Cada cifra de la lista imita un intento.', ''],
+        ['Con muchas repeticiones, la frecuencia estima la probabilidad.', 'Con pocas puede quedar lejos.']
+      ],
+      fig: () => { const l = [3, 8, 0, 5, 9, 2, 2, 7, 1, 6]; return svg(340, 62, l.map((c, i) => R(20 + i * 30, 4, 30, 30, c < 4 ? 'g' : 'b') + T(35 + i * 30, 25, c, 'f')).join('') + T(170, 54, 'sombreadas, las cifras 0, 1, 2 y 3'), 'Lista 3, 8, 0, 5, 9, 2, 2, 7, 1, 6. Las cifras menores que 4 están sombreadas: son cinco'); },
+      ejemplo: {
+        t: 'Una arquera ataja un penal con probabilidad 0,4. Simular 10 penales con la lista 3 8 0 5 9 2 2 7 1 6',
+        pasos: [
+          ['0, 1, 2 y 3: ataja', 'Son 4 cifras de 10, como pide la probabilidad.'],
+          ['De 4 a 9: no ataja', 'Son las otras 6.'],
+          ['3, 0, 2, 2 y 1', 'En la lista hay 5 atajadas.'],
+          ['5 ÷ 10 = 0,5', 'La frecuencia de esta tanda. Con muchas más, se acerca a 0,4.']
+        ]
+      },
+      cuidado: 'Decidí qué cifras son acierto antes de mirar la lista, y no las cambies después.',
+      videos: [['cifras-al-azar', 'Imitar con cifras al azar']],
+      ej: [
+        {
+          tipo: 'num', ini: [7], rnd: () => [elegir(1, 2, 4, 6, 7, 8, 9)],
+          make: k => ({
+            q: `Un colectivo llega a horario con probabilidad 0,${k}. Para simularlo con cifras del 0 al 9, ¿cuántas cifras le das a "llega a horario"?`, r: k,
+            pistas: ['Cada cifra tiene probabilidad un décimo.', `0,${k} son ${k} ${k === 1 ? 'décimo' : 'décimos'}.`],
+            err: [[10 - k, 'Esas son las de "no llega a horario".'], [1, 'Con una sola cifra, la probabilidad sería 0,1.']].filter(e => e[0] !== k),
+            por: `${k} de 10 cifras: ${m(`${k} ÷ 10 = 0,${k}`)}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [4, '2907715468'], rnd: () => { let k, l, c; do { k = elegir(2, 3, 4, 6, 7); l = Array.from({ length: 10 }, () => azar(0, 9)).join(''); c = [...l].filter(d => +d < k).length; } while (c === 5 || c === k); return [k, l]; },
+          make: (k, l) => {
+            const c = [...l].filter(d => +d < k).length; return {
+              q: `Las cifras de 0 a ${k - 1} son acierto y las demás, no. ¿Cuántos aciertos hay en esta tanda de 10? <br>${m([...l].join(' '))}`, r: c,
+              pistas: ['Recorré la lista y marcá los aciertos.', 'El 0 también cuenta. Una cifra repetida cuenta cada vez.'],
+              err: [[10 - c, 'Contaste los que no son acierto.'], [k, 'Esa es la cantidad de cifras elegidas, no los aciertos de la lista.']],
+              por: `Son ${[...l].filter(d => +d < k).join(', ') || 'ninguna'}.`
+            };
+          }
+        },
+        {
+          tipo: 'num', ini: [200, 46], rnd: () => { const t = elegir(100, 200, 400, 500, 1000); return [t, t * azar(11, 44) / 100]; },
+          make: (t, c) => ({
+            q: `Se simularon ${n(t)} partidos y en ${n(c)} ganó la visita. ¿Qué probabilidad se estima, en decimal?`, r: +(c / t).toFixed(4),
+            pistas: ['Es la frecuencia relativa.', m(`${n(c)} ÷ ${n(t)}`)],
+            err: [[+((t - c) / t).toFixed(4), 'Esa es la de que no gane la visita.']],
+            por: `${m(`${n(c)} ÷ ${n(t)} = ${n(+(c / t).toFixed(4))}`)}.`
+          })
+        },
+        {
+          tipo: 'op', ini: [0], rnd: null,
+          make: () => ({
+            q: 'Querés simular tiros de una moneda pareja con cifras al azar. ¿Qué reparto sirve?', ok: 1, ops: ['0 es cara; del 1 al 9, ceca', 'Par es cara; impar, ceca', 'Del 0 al 5, cara; del 6 al 9, ceca'],
+            pistas: ['¿Qué probabilidad tiene cada lado?', 'Contá cuántas cifras le tocan a cada uno.'],
+            err: [[0, 'Cara tendría probabilidad 0,1.'], [2, 'Del 0 al 5 hay seis cifras: cara tendría 0,6.']],
+            por: 'Hay 5 pares (0, 2, 4, 6 y 8) y 5 impares.'
+          })
+        },
+        {
+          tipo: 'txt', q: 'Dos estudiantes simulan 10 veces el mismo juego, que se gana con probabilidad 0,3. A una le da 0,1 y al otro, 0,5. ¿Alguien se equivocó? ¿Cómo conseguirían una estimación mejor?',
+          modelo: 'No hace falta que haya un error: con 10 repeticiones, la frecuencia puede quedar lejos de la probabilidad. Conviene repetir muchas veces más, o juntar las tandas de todo el curso.',
+          mirar: ['Dice que con pocas repeticiones puede variar mucho.', 'Propone hacer muchas más.']
+        }
+      ]
     }
   ],
 
@@ -347,7 +415,9 @@ return {
     { t: 'sindevolver', q: 'Hay 3 fichas verdes y 2 rojas. Sacás una verde y no la devolvés. ¿Qué probabilidad hay de que la segunda sea verde?', ok: 0, ops: [f(2, 4), f(3, 5), f(3, 4)], err: { 1: 'Eso vale si la devolvés.', 2: 'También queda una verde menos.' } },
     { t: 'sindevolver', q: 'En un árbol, dos caminos distintos sirven para lo que pide el problema. ¿Qué se hace con sus probabilidades?', ok: 1, ops: ['Se multiplican', 'Se suman', 'Se elige la mayor'], err: { 0: 'Se multiplica a lo largo de un camino. Entre caminos, se suma.', 2: 'Los dos cumplen: hay que contar los dos.' } },
     { t: 'muchos', q: 'Una moneda cayó cara 4 veces seguidas. ¿Qué es más probable ahora?', ok: 2, ops: ['Ceca', 'Cara', 'Las dos igual'], err: { 0: 'La moneda no compensa.', 1: 'Lo que salió antes no influye.' } },
-    { t: 'muchos', q: '¿Dónde es más probable que la frecuencia de cara quede lejos de un medio?', ok: 0, ops: ['En 10 tiros', 'En 1.000 tiros', 'Es igual en los dos'], err: { 1: 'Con muchos tiros, casi siempre queda cerca.', 2: 'La cantidad de tiros importa.' } }
+    { t: 'muchos', q: '¿Dónde es más probable que la frecuencia de cara quede lejos de un medio?', ok: 0, ops: ['En 10 tiros', 'En 1.000 tiros', 'Es igual en los dos'], err: { 1: 'Con muchos tiros, casi siempre queda cerca.', 2: 'La cantidad de tiros importa.' } },
+    { t: 'simular', q: 'Algo pasa con probabilidad 0,6. Para simularlo con cifras del 0 al 9, ¿cuáles elegís?', ok: 2, ops: ['Solo el 6', 'Del 0 al 6', 'Del 0 al 5'], err: { 0: 'Una sola cifra tiene probabilidad 0,1.', 1: 'Son siete cifras, porque el 0 también cuenta.' } },
+    { t: 'simular', q: '¿Qué simulación estima mejor una probabilidad?', ok: 0, ops: ['Una de 1.000 repeticiones', 'Una de 10 repeticiones', 'Las dos igual'], err: { 1: 'Con pocas, la frecuencia puede quedar lejos.', 2: 'Con muchas, la frecuencia casi siempre queda cerca.' } }
   ],
 
   examen: [
@@ -380,6 +450,11 @@ return {
       temas: ['sorteos', 'union'], q: ['De 8 personas se eligen 2 al azar. Dos de ellas son Ana y Beto.', ['¿Qué probabilidad hay de que salga al menos uno de los dos?', 'Resolvelo de otra manera y compará.']],
       res: [`<b>a)</b> ${m(`${fr(7, 28)} + ${fr(7, 28)} − ${fr(1, 28)} = ${fr(13, 28)}`)}: cada uno está en 7 pares y los dos juntos, en uno.`, `<b>b)</b> Ninguno: pares de las otras 6 personas, 15. ${m('28 − 15 = 13')}.`],
       si: 'Llega por dos caminos.', no: 'Olvidar el par que se cuenta dos veces.'
+    },
+    {
+      temas: ['simular', 'independientes'], q: ['Una impresora se traba en cada hoja con probabilidad 0,2. Se quiere saber qué pasa al imprimir 4 hojas.', ['¿Qué cifras del 0 al 9 usarías para "se traba"?', `Con esas cifras, cada grupo imita 4 hojas: ${m('4170')}, ${m('8826')}, ${m('1935')}, ${m('7042')}, ${m('6583')}. ¿En qué parte de los grupos se traba al menos una vez?`, 'Calculá esa probabilidad y compará.']],
+      res: ['<b>a)</b> Dos cualesquiera, por ejemplo 0 y 1.', '<b>b)</b> Con 0 y 1, en 4170, 1935 y 7042: 3 de 5, que es 0,6.', `<b>c)</b> No se traba nunca: ${m('0,8 · 0,8 · 0,8 · 0,8 = 0,4096')}. Al menos una vez: ${m('1 − 0,4096 = 0,5904')}. Quedó cerca, pero con 5 grupos podría haber quedado lejos.`],
+      si: 'Dice que 5 grupos son pocos.', no: 'Sumar 0,2 cuatro veces.'
     }
   ]
 };
@@ -404,6 +479,10 @@ CAPS[14].resumen = {
   muchos: [
     ['La moneda no tiene memoria', 'Lo que salió antes no cambia lo que puede salir ahora.', 'Después de 5 caras, la probabilidad de cara sigue siendo {[1/2]}.', '', ''],
     ['Pocos tiros y muchos tiros', 'Con pocos tiros puede pasar cualquier cosa. Con muchos, casi siempre la frecuencia queda cerca de la probabilidad.', 'De las 32 secuencias de 5 tiros, 20 tienen 2 o 3 caras y una sola tiene 5.', '', 'Es casi seguro, pero nunca seguro del todo.']
+  ],
+  simular: [
+    ['Simular', 'Imitá el experimento con cifras al azar. Dale a cada resultado tantas cifras como pide su probabilidad.', 'Para 0,4 elegí 4 de las 10 cifras: 0, 1, 2 y 3. En el dibujo salieron 5 aciertos en 10.', '', 'Elegí las cifras antes de mirar la lista.'],
+    ['Estimar', 'La frecuencia de muchas repeticiones se parece a la probabilidad.', '46 veces en 200: {46 ÷ 200 = 0,23}.', '', 'Con pocas repeticiones puede quedar lejos.']
   ]
 };
-CAPS[14].figs = { sorteos: 0, union: 0, independientes: 0, sindevolver: 0, muchos: 1 };
+CAPS[14].figs = { sorteos: 0, union: 0, independientes: 0, sindevolver: 0, muchos: 1, simular: 0 };
