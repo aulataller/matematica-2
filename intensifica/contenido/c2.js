@@ -6,7 +6,7 @@ const fp = (a, b, k) => `(${fr(a, b)})<sup>${n(k)}</sup>`;
 const dec = (a, k) => { const z = Math.round(a * 10), c = String(z), j = k - 1; if (j >= 0) return n(z * 10 ** j); const t = c.padStart(-j + 1, '0'); return t.slice(0, t.length + j) + ',' + t.slice(t.length + j).replace(/0+$/, ''); };
 const pf = () => { let a; do a = azar(11, 98); while (a % 10 === 0); return a / 10; };
 return {
-  num: 2, titulo: 'Potencias: de lo muy grande a lo muy chico', corto: 'potencias y notación científica', neg: true,
+  num: 2, titulo: 'Potencias de exponente entero y notación científica', corto: 'potencias y notación científica', neg: true,
   mapa: [['negativo', 'cientifica'], ['propiedades'], ['operar'], ['ordenes']],
   fuera: 'Queda en el libro la prueba de las propiedades con exponentes negativos (sección 1.2, páginas 20 y 21).',
   previo: 'Este capítulo usa las potencias de Matemática 1 (capítulo 2) y el <a href="#1/division">inverso</a> (capítulo 1).',

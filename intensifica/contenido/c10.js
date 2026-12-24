@@ -145,7 +145,7 @@ return {
       ]
     },
     {
-      id: 'encerrar', t: 'Encerrar a π', sec: 'Sección 2', pag: '128 a 130', antes: ['longitud'],
+      id: 'encerrar', t: 'Aproximación de π con polígonos', sec: 'Sección 2', pag: '128 a 130', antes: ['longitud'],
       meta: 'Acotar π con polígonos y usar esas cotas.',
       esencial: [
         ['Un polígono de adentro es más corto que la circunferencia. Uno de afuera, más largo.', ''],

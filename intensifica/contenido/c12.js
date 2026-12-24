@@ -9,7 +9,7 @@ const dist = l => { const M = suma(l) / l.length; return l.map(v => Math.abs(v -
 // Histograma: [desde, hasta, altura, rótulo]
 const histo = (b, max, paso, rot) => { const W = 340, x0 = 34, y0 = 130, f = b[b.length - 1][1], a = b[0][0], X = v => x0 + (v - a) * (W - x0 - 14) / (f - a), Y = v => y0 - v * 112 / max; let s = ''; for (let v = 0; v <= max + 1e-9; v += paso) s += L(x0, Y(v), W - 10, Y(v), v ? 'cua' : '') + T(x0 - 7, Y(v) + 4, n(v), 'der'); b.forEach(([d, h, k, t], i) => { s += R(X(d), Y(k), X(h) - X(d), y0 - Y(k), 'g') + T(X(d), y0 + 17, d) + (i === b.length - 1 ? T(X(h), y0 + 17, h) : '') + (t ? T((X(d) + X(h)) / 2, Y(k) - 6, t, 'f') : ''); }); return svg(W, 154, s, rot); };
 return {
-  num: 12, titulo: 'Distribuciones: el centro, la acumulada y cuánto se alejan', corto: 'centro, histogramas y dispersión',
+  num: 12, titulo: 'Estadística: gráficos, medidas de centro y desvío', corto: 'centro, histogramas y dispersión',
   mapa: [['centro', 'histograma'], ['equilibrio', 'acumulada'], ['dispersion']],
   fuera: 'Quedan en el libro la prueba de que la mediana hace mínima la suma de distancias (sección 1.1, página 158), las cotas de la media con datos agrupados (sección 2.2, página 161) y las pruebas sobre el desvío medio (sección 4.2, página 164).',
   previo: 'Este capítulo usa la media, la moda y la mediana de Matemática 1 (capítulo 13).',

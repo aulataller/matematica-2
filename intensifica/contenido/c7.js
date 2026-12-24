@@ -7,7 +7,7 @@ const dos = (a, b, c) => `${co(a)}${b < 0 ? ' − ' : ' + '}${co(Math.abs(b), y)
 const sis = (a, b) => `<div style="display:flex;align-items:center;justify-content:center;margin:12px 0"><div style="border-left:2.5px solid;border-radius:8px;padding:2px 0 2px 10px"><div style="margin:3px 0">${m(a)}</div><div style="margin:3px 0">${m(b)}</div></div></div>`;
 const par = (a, b) => m(`(${n(a)}; ${n(b)})`);
 return {
-  num: 7, titulo: 'Sistemas: dos condiciones a la vez', corto: 'sistemas de ecuaciones', neg: true,
+  num: 7, titulo: 'Sistemas de ecuaciones con dos incógnitas', corto: 'sistemas de ecuaciones', neg: true,
   mapa: [['incognitas'], ['cuantas', 'igualacion'], ['problemas']],
   fuera: 'Queda en el libro la prueba de que al igualar no se pierden ni se agregan soluciones (sección 3.1, página 89).',
   previo: 'Este capítulo usa las <a href="#5/soluciones">ecuaciones</a> (capítulo 5) y las <a href="#6/paralelas">rectas paralelas</a> (capítulo 6).',
@@ -147,7 +147,7 @@ return {
       ]
     },
     {
-      id: 'igualacion', t: 'Resolver por igualación', sec: 'Sección 3', pag: '88 a 91', antes: ['incognitas'],
+      id: 'igualacion', t: 'Método de igualación', sec: 'Sección 3', pag: '88 a 91', antes: ['incognitas'],
       meta: 'Encontrar la solución exacta de un sistema.',
       esencial: [
         ['Despejá la misma incógnita en las dos ecuaciones.', ''],
@@ -215,7 +215,7 @@ return {
       ]
     },
     {
-      id: 'problemas', t: 'Problemas con dos incógnitas', sec: 'Sección 4', pag: '91 a 93', antes: ['igualacion'],
+      id: 'problemas', t: 'Problemas con sistemas de ecuaciones', sec: 'Sección 4', pag: '91 a 93', antes: ['igualacion'],
       meta: 'Pasar un problema a un sistema y decidir si la solución sirve.',
       esencial: [
         ['Primero, nombrá las dos incógnitas.', 'Escribí qué cuenta cada letra.'],

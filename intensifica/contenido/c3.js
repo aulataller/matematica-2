@@ -7,7 +7,7 @@ const comp = k => { const l = factores(k); return [...new Set(l)].map(d => { con
 const otros = b => factores(b).find(d => d !== 2 && d !== 5);
 const dos = k => String(k).padStart(2, '0');
 return {
-  num: 3, titulo: 'Primos, decimales periódicos y error', corto: 'decimales periódicos y error',
+  num: 3, titulo: 'Primos y decimales: períodos, densidad y redondeo', corto: 'decimales periódicos y error',
   mapa: [['primos', 'error'], ['exacto'], ['fraccion'], ['nueves']],
   fuera: 'Queda en el libro la prueba de que un denominador con otros primos no da decimal exacto (sección 2, páginas 30 y 31).',
   previo: 'Este capítulo usa la <a href="#1/orden">recta de los racionales</a> (capítulo 1), y los primos y las fracciones de Matemática 1 (capítulos 2, 3 y 5).',
@@ -221,7 +221,7 @@ return {
       ]
     },
     {
-      id: 'fraccion', t: 'De periódico a fracción', sec: 'Sección 3', pag: '32 y 33', antes: ['exacto'],
+      id: 'fraccion', t: 'De decimal periódico a fracción', sec: 'Sección 3', pag: '32 y 33', antes: ['exacto'],
       meta: 'Encontrar la fracción de un decimal que se repite.',
       esencial: [
         ['La idea: buscar dos múltiplos con la misma cola.', 'Al restarlos, la cola se va.'],
@@ -286,7 +286,7 @@ return {
       ]
     },
     {
-      id: 'nueves', t: '0,999… y el siguiente', sec: 'Secciones 4 y 5', pag: '33 a 36', antes: ['fraccion'],
+      id: 'nueves', t: '0,999… y densidad de los racionales', sec: 'Secciones 4 y 5', pag: '33 a 36', antes: ['fraccion'],
       meta: 'Explicar por qué 0,999… es 1 y por qué un racional no tiene siguiente.',
       esencial: [
         [`${m(`${per('0,999')} = 1`)}`, 'Son dos escrituras del mismo número.'],

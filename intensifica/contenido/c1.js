@@ -5,7 +5,7 @@ const s = (a, b) => (a < 0 ? '−' : '') + fr(Math.abs(a), b), ps = (a, b) => a 
 const q = (a, b) => { const d = mcd(Math.abs(a), b); return b / d === 1 ? n(a / d) : s(a / d, b / d); };
 const irr = (a1, a2, b1, b2) => { let a, b; do { a = azar(a1, a2); b = azar(b1, b2); } while (mcd(a, b) > 1); return [a, b]; };
 return {
-  num: 1, titulo: 'Números racionales: a los dos lados del cero', corto: 'números racionales', neg: true,
+  num: 1, titulo: 'Números racionales: orden, operaciones e inverso', corto: 'números racionales', neg: true,
   mapa: [['orden'], ['suma', 'producto'], ['desigualdad', 'division']],
   fuera: 'Quedan en el libro la prueba de la distributividad (sección 3.1, página 11), el producto de dos desigualdades (sección 3.2, página 13) y el secreto del Conejo (sección 4.2, página 16).',
   previo: 'Este capítulo usa los enteros y las fracciones de Matemática 1 (capítulos 4 y 5).',

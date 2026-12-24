@@ -5,7 +5,7 @@ const cta = (a, k) => baja(a, k).join(' · '), pal = ['', 'una', 'dos', 'tres', 
 // Árbol: ramas[i] = continuaciones de la rama i; nombres opcionales
 const arbol = (ramas, noms, rot) => { const tot = ramas.reduce((a, b) => a + b, 0), k = 22, H = tot * k; let s = '', y = 6; const x0 = 40; ramas.forEach((c, i) => { const yc = y + c * k / 2; s += L(x0, 6 + H / 2, 140, yc); for (let j = 0; j < c; j++) s += L(176, yc, 250, y + (j + .5) * k) + C(250, y + (j + .5) * k, 3.2, 'n'); s += T(158, yc + 5, noms[i], 'f'); y += c * k; }); return svg(340, H + 12, C(x0, 6 + H / 2, 3.5, 'n') + s, rot); };
 return {
-  num: 13, titulo: 'Contar: cuántos hay sin hacer la lista', corto: 'contar sin hacer la lista',
+  num: 13, titulo: 'Combinatoria: permutaciones y combinaciones', corto: 'contar sin hacer la lista',
   mapa: [['etapas'], ['contrario', 'ordenar'], ['grupos']],
   fuera: 'Queda en el libro por qué la cuenta de grupos con repetición no se resuelve dividiendo (sección 3.1, página 172).',
   previo: 'Este capítulo usa los árboles y las tablas de Matemática 1 (capítulo 14).',
@@ -13,7 +13,7 @@ return {
 
   temas: [
     {
-      id: 'etapas', t: 'Contar por etapas', sec: 'Sección 1', pag: '168', antes: [],
+      id: 'etapas', t: 'Principio de multiplicación y diagrama de árbol', sec: 'Sección 1', pag: '168', antes: [],
       meta: 'Decidir cuándo se multiplica y cuándo se suma para contar.',
       esencial: [
         ['Armá el resultado paso a paso.', 'Cada paso es una etapa del árbol.'],
@@ -77,7 +77,7 @@ return {
       ]
     },
     {
-      id: 'contrario', t: 'Contar lo contrario', sec: 'Sección 1.1', pag: '169', antes: ['etapas'],
+      id: 'contrario', t: 'Contar por el complemento', sec: 'Sección 1.1', pag: '169', antes: ['etapas'],
       meta: 'Usar el total cuando es más fácil contar los que no cumplen.',
       esencial: [
         ['A veces es más fácil contar los que no cumplen.', 'Sobre todo si el enunciado dice "al menos uno".'],
@@ -142,7 +142,7 @@ return {
       ]
     },
     {
-      id: 'ordenar', t: 'Ordenar', sec: 'Sección 2', pag: '169 a 171', antes: ['etapas'],
+      id: 'ordenar', t: 'Permutaciones y variaciones', sec: 'Sección 2', pag: '169 a 171', antes: ['etapas'],
       meta: 'Contar de cuántas maneras se ordenan elementos distintos.',
       esencial: [
         ['Para el primer lugar están todos. Para el segundo queda uno menos.', 'Y así, uno menos cada vez.'],
@@ -207,7 +207,7 @@ return {
       ]
     },
     {
-      id: 'grupos', t: 'Grupos sin orden', sec: 'Sección 3', pag: '171 a 173', antes: ['ordenar'],
+      id: 'grupos', t: 'Combinaciones y número combinatorio', sec: 'Sección 3', pag: '171 a 173', antes: ['ordenar'],
       meta: 'Contar grupos en los que no importa el orden.',
       esencial: [
         ['Antes de contar, preguntate si el orden importa.', 'Un podio, sí. Un equipo sin cargos, no.'],

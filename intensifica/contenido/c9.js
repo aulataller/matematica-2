@@ -4,7 +4,7 @@ const q4 = v => Math.abs(v * 1e4 - Math.round(v * 1e4)) < 1e-6;                 
 // Triángulo ABC con DE paralela a BC a una razón k desde A
 const tales = (k, { ad = '', db = '', ae = '', ec = '', de = '', bc = '' } = {}) => { const a = [150, 16], b = [70, 150], c = [270, 150], w = (p, q) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k], d = w(a, b), e = w(a, c), M = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], r = (p, dx, dy, t, z) => t ? T(p[0] + dx, p[1] + dy, t, z) : ''; return svg(340, 180, P([a, b, c]) + P([a, d, e], 'g') + L(...d, ...e, 'gr') + T(150, 10, 'A', 'f') + T(58, 160, 'B', 'f') + T(284, 160, 'C', 'f') + T(d[0] - 12, d[1] + 2, 'D', 'f') + T(e[0] + 12, e[1] + 2, 'E', 'f') + r(M(a, d), -10, 0, ad, 'der') + r(M(d, b), -10, 0, db, 'der') + r(M(a, e), 12, 0, ae, 'izq') + r(M(e, c), 12, 0, ec, 'izq') + r(M(d, e), 0, -6, de) + r(M(b, c), 0, 20, bc), 'Triángulo ABC con DE paralela a BC. D está en AB y E, en AC'); };
 return {
-  num: 9, titulo: 'Tales y semejanza: partes que guardan la razón', corto: 'Tales y semejanza',
+  num: 9, titulo: 'Teorema de Tales y semejanza', corto: 'Tales y semejanza',
   mapa: [['renglones'], ['tales'], ['lado', 'semejantes'], ['medir', 'areas']],
   fuera: 'Quedan en el libro las pruebas del teorema de Tales con áreas (sección 2, páginas 113 y 114), las construcciones con regla y compás (sección 3.3, página 117) y las cotas de una altura medida con sombras (sección 5, página 122).',
   previo: 'Este capítulo usa los <a href="#8/reconocer">paralelogramos</a> (capítulo 8), las áreas de triángulos y la proporcionalidad de Matemática 1 (capítulos 7 y 11).',
@@ -12,7 +12,7 @@ return {
 
   temas: [
     {
-      id: 'renglones', t: 'La hoja de renglones', sec: 'Sección 1', pag: '112', antes: [],
+      id: 'renglones', t: 'Rectas paralelas y segmentos proporcionales', sec: 'Sección 1', pag: '112', antes: [],
       meta: 'Partir un segmento en partes iguales o en una razón dada, sin medir.',
       esencial: [
         ['Las paralelas a igual distancia cortan partes iguales.', 'Sirve cualquier inclinación.'],
@@ -143,7 +143,7 @@ return {
       ]
     },
     {
-      id: 'lado', t: 'El tercer lado', sec: 'Secciones 3.1, 3.2 y 3.4', pag: '116 a 118', antes: ['tales'],
+      id: 'lado', t: 'El tercer lado en el teorema de Tales', sec: 'Secciones 3.1, 3.2 y 3.4', pag: '116 a 118', antes: ['tales'],
       meta: 'Calcular el segmento paralelo y usar los puntos medios.',
       esencial: [
         ['El segmento paralelo guarda la misma razón.', m(`${fr('AD', 'AB')} = ${fr('AE', 'AC')} = ${fr('DE', 'BC')}`)],
@@ -274,7 +274,7 @@ return {
       ]
     },
     {
-      id: 'medir', t: 'Medir lo que no se alcanza', sec: 'Sección 5', pag: '122', antes: ['semejantes'],
+      id: 'medir', t: 'Aplicaciones de la semejanza: alturas', sec: 'Sección 5', pag: '122', antes: ['semejantes'],
       meta: 'Calcular una altura con sombras.',
       esencial: [
         ['Los rayos del Sol llegan casi paralelos.', 'A la misma hora forman el mismo ángulo con el suelo.'],

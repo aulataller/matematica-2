@@ -13,7 +13,7 @@ return {
 
   temas: [
     {
-      id: 'cuadrados', t: 'El cuadrado de una suma', sec: 'Sección 1', pag: '56 y 57', antes: [],
+      id: 'cuadrados', t: 'Cuadrado de una suma y factor común', sec: 'Sección 1', pag: '56 y 57', antes: [],
       meta: 'Desarrollar el cuadrado de una suma o de una resta, y sacar factor común.',
       esencial: [
         ['Desde este capítulo, el por entre números es un punto.', `${m('4 · 5')} es cuatro por cinco. Con letras no se escribe nada: ${m(`4${x}`)}.`],
@@ -149,7 +149,7 @@ return {
       ]
     },
     {
-      id: 'soluciones', t: 'Ecuaciones: una, ninguna o todas', sec: 'Secciones 3.1, 3.2 y 3.6', pag: '60, 61 y 63', antes: ['cuadrados'],
+      id: 'soluciones', t: 'Cantidad de soluciones de una ecuación', sec: 'Secciones 3.1, 3.2 y 3.6', pag: '60, 61 y 63', antes: ['cuadrados'],
       meta: 'Resolver ecuaciones de primer grado y saber cuántas soluciones tienen.',
       esencial: [
         [`Se puede sumar o restar una expresión con ${x} en los dos miembros.`, 'Las soluciones no cambian.'],
@@ -216,7 +216,7 @@ return {
       ]
     },
     {
-      id: 'cero', t: 'Un producto que da cero', sec: 'Secciones 3.3 y 3.4', pag: '61 y 62', antes: ['soluciones'],
+      id: 'cero', t: 'Ecuaciones con un producto igual a cero', sec: 'Secciones 3.3 y 3.4', pag: '61 y 62', antes: ['soluciones'],
       meta: 'Resolver sin perder soluciones cuando la incógnita se multiplica por sí misma.',
       esencial: [
         ['Si un producto da 0, algún factor es 0.', `Si ${m(`${A}${B} = 0`)}, entonces ${m(`${A} = 0`)} o ${m(`${B} = 0`)}.`],
