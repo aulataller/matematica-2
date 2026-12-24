@@ -9,13 +9,13 @@ const par = (a, b) => m(`(${n(a)}; ${n(b)})`);
 return {
   num: 7, titulo: 'Sistemas de ecuaciones con dos incógnitas', corto: 'sistemas de ecuaciones', neg: true,
   mapa: [['incognitas'], ['cuantas', 'igualacion'], ['problemas']],
-  fuera: 'Queda en el libro la prueba de que al igualar no se pierden ni se agregan soluciones (sección 3.1, página 89).',
+  fuera: 'Queda en el libro la prueba de que al igualar no se pierden ni se agregan soluciones (sección 3.1, páginas 97 y 98).',
   previo: 'Este capítulo usa las <a href="#5/soluciones">ecuaciones</a> (capítulo 5) y las <a href="#6/paralelas">rectas paralelas</a> (capítulo 6).',
   pregunta: 'cuatro cartucheras cuestan $8.000 más que tres lapiceras. ¿Hay una sola respuesta para los precios?',
 
   temas: [
     {
-      id: 'incognitas', t: 'Una ecuación con dos incógnitas', sec: 'Sección 1', pag: '85 a 87', antes: [],
+      id: 'incognitas', t: 'Una ecuación con dos incógnitas', sec: 'Sección 1', pag: '93 a 95', antes: [],
       meta: 'Encontrar pares que cumplen una ecuación y dejar sola una incógnita.',
       esencial: [
         ['Una solución es un par de números.', `${par(2, 5)} cumple ${m(`${x} + ${y} = 7`)}, porque ${m('2 + 5 = 7')}.`],
@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'cuantas', t: 'Una, ninguna o infinitas', sec: 'Sección 2', pag: '87 y 88', antes: ['incognitas'],
+      id: 'cuantas', t: 'Una, ninguna o infinitas', sec: 'Sección 2', pag: '95 y 96', antes: ['incognitas'],
       meta: 'Anticipar cuántas soluciones tiene un sistema mirando las rectas.',
       esencial: [
         ['Un sistema pide que las dos ecuaciones se cumplan a la vez.', 'Su solución es el punto que está en las dos rectas.'],
@@ -147,7 +147,7 @@ return {
       ]
     },
     {
-      id: 'igualacion', t: 'Método de igualación', sec: 'Sección 3', pag: '88 a 91', antes: ['incognitas'],
+      id: 'igualacion', t: 'Método de igualación', sec: 'Sección 3', pag: '96 a 99', antes: ['incognitas'],
       meta: 'Encontrar la solución exacta de un sistema.',
       esencial: [
         ['Despejá la misma incógnita en las dos ecuaciones.', ''],
@@ -215,7 +215,7 @@ return {
       ]
     },
     {
-      id: 'problemas', t: 'Problemas con sistemas de ecuaciones', sec: 'Sección 4', pag: '91 a 93', antes: ['igualacion'],
+      id: 'problemas', t: 'Problemas con sistemas de ecuaciones', sec: 'Sección 4', pag: '99 a 101', antes: ['igualacion'],
       meta: 'Pasar un problema a un sistema y decidir si la solución sirve.',
       esencial: [
         ['Primero, nombrá las dos incógnitas.', 'Escribí qué cuenta cada letra.'],

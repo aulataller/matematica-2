@@ -9,13 +9,13 @@ const arbol = (a, b, [r, z]) => { const h = 176, q = (x, y, t) => T(x, y + 5, t,
 return {
   num: 14, titulo: 'Probabilidad: unión, etapas y frecuencia relativa', corto: 'probabilidad',
   mapa: [['sorteos', 'union', 'independientes'], ['sindevolver', 'muchos']],
-  fuera: 'Quedan en el libro por qué sin orden los pares de dos dados no tienen la misma probabilidad (sección 1, página 176), el conteo de secuencias con muchas tiradas (sección 4.2, página 181) y cómo decidir si un dado está cargado (sección 4.3, página 182).',
+  fuera: 'Quedan en el libro por qué sin orden los pares de dos dados no tienen la misma probabilidad (sección 1, página 190), el conteo de secuencias con muchas tiradas (sección 4.2, páginas 195 y 196) y cómo decidir si un dado está cargado (sección 4.3, página 196).',
   previo: 'Este capítulo usa los <a href="#13/grupos">combinaciones</a> (capítulo 13) y la probabilidad de Matemática 1 (capítulo 14).',
   pregunta: 'en un curso de 25 se sortean 2 entradas. ¿Qué probabilidad hay de que vaya al menos uno de dos amigos?',
 
   temas: [
     {
-      id: 'sorteos', t: 'Sorteos', sec: 'Sección 1', pag: '176 y 177', antes: [],
+      id: 'sorteos', t: 'Sorteos', sec: 'Sección 1', pag: '190 y 191', antes: [],
       meta: 'Calcular una probabilidad contando grupos.',
       esencial: [
         ['Probabilidad: casos favorables sobre casos posibles.', 'Vale si todos tienen la misma chance.'],
@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'union', t: 'Al menos uno de dos', sec: 'Sección 2', pag: '177 y 178', antes: [],
+      id: 'union', t: 'Al menos uno de dos', sec: 'Sección 2', pag: '191 y 192', antes: [],
       meta: 'Calcular la probabilidad de "A o B" sin contar dos veces.',
       esencial: [
         ['"A o B" quiere decir que pasa al menos uno de los dos.', 'También cuenta si pasan los dos.'],
@@ -143,7 +143,7 @@ return {
       ]
     },
     {
-      id: 'independientes', t: 'Ensayos independientes', sec: 'Sección 3', pag: '178 y 179', antes: [],
+      id: 'independientes', t: 'Ensayos independientes', sec: 'Sección 3', pag: '192 y 193', antes: [],
       meta: 'Multiplicar probabilidades cuando un ensayo no influye en el otro.',
       esencial: [
         ['Dos ensayos son independientes si uno no cambia las probabilidades del otro.', 'Dados, monedas o sacar devolviendo.'],
@@ -205,7 +205,7 @@ return {
       ]
     },
     {
-      id: 'sindevolver', t: 'Extracciones sin devolución', sec: 'Sección 3.1', pag: '179 a 181', antes: ['independientes'],
+      id: 'sindevolver', t: 'Extracciones sin devolución', sec: 'Sección 3.1', pag: '193 a 195', antes: ['independientes'],
       meta: 'Usar un árbol cuando lo primero cambia lo que queda.',
       esencial: [
         ['Al sacar sin devolver, cambia lo que queda.', 'Hay uno menos en total y, quizás, uno menos del que buscás.'],
@@ -270,7 +270,7 @@ return {
       ]
     },
     {
-      id: 'muchos', t: 'Muchos tiros', sec: 'Sección 4', pag: '181 a 183', antes: ['independientes'],
+      id: 'muchos', t: 'Muchos tiros', sec: 'Sección 4', pag: '195 a 197', antes: ['independientes'],
       meta: 'Saber qué se puede esperar de la frecuencia con pocos y con muchos tiros.',
       esencial: [
         ['La moneda no tiene memoria.', 'Después de cinco caras seguidas, cara y ceca siguen mitad y mitad.'],

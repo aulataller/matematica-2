@@ -8,13 +8,13 @@ const pf = () => { let a; do a = azar(11, 98); while (a % 10 === 0); return a / 
 return {
   num: 2, titulo: 'Potencias de exponente entero y notación científica', corto: 'potencias y notación científica', neg: true,
   mapa: [['negativo', 'cientifica'], ['propiedades'], ['operar'], ['ordenes']],
-  fuera: 'Queda en el libro la prueba de las propiedades con exponentes negativos (sección 1.2, páginas 20 y 21).',
+  fuera: 'Queda en el libro la prueba de las propiedades con exponentes negativos (sección 1.2, páginas 21 y 22).',
   previo: 'Este capítulo usa las potencias de Matemática 1 (capítulo 2) y el <a href="#1/division">inverso</a> (capítulo 1).',
   pregunta: '¿cuántos virus en fila cubren la distancia de la Tierra al Sol?',
 
   temas: [
     {
-      id: 'negativo', t: 'Exponentes negativos', sec: 'Secciones 1 y 1.1', pag: '19 y 20', antes: [],
+      id: 'negativo', t: 'Exponentes negativos', sec: 'Secciones 1 y 1.1', pag: '20 y 21', antes: [],
       meta: 'Calcular potencias con exponente 0 o negativo.',
       esencial: [
         ['Al bajar un escalón, se divide por la base.', `${m(`${e(3, 2)} = 9`)}, ${m(`${e(3, 1)} = 3`)}, ${m(`${e(3, 0)} = 1`)}, ${m(`${e(3, -1)} = ${fr(1, 3)}`)}.`],
@@ -81,7 +81,7 @@ return {
       ]
     },
     {
-      id: 'propiedades', t: 'Propiedades', sec: 'Sección 1.2', pag: '20 a 22', antes: ['negativo'],
+      id: 'propiedades', t: 'Propiedades', sec: 'Sección 1.2', pag: '21 a 23', antes: ['negativo'],
       meta: 'Escribir un cálculo como una sola potencia, con cualquier exponente entero.',
       esencial: [
         ['Multiplicar potencias de igual base: se suman los exponentes.', m(`${e(8, 2)} × ${e(8, -5)} = ${e(8, -3)}`)],
@@ -154,7 +154,7 @@ return {
       ]
     },
     {
-      id: 'cientifica', t: 'Notación científica', sec: 'Secciones 2 y 2.1', pag: '22 y 23', antes: [],
+      id: 'cientifica', t: 'Notación científica', sec: 'Secciones 2 y 2.1', pag: '23 y 24', antes: [],
       meta: 'Escribir y comparar números muy grandes y muy chicos.',
       esencial: [
         ['Un número entre 1 y 10, por una potencia de 10.', `${m(ci(3.6, 7))} sí. ${m(ci(36, 6))}, no: 36 se pasa de 10.`],
@@ -218,7 +218,7 @@ return {
       ]
     },
     {
-      id: 'operar', t: 'Multiplicar y dividir', sec: 'Sección 2.2', pag: '23 y 24', antes: ['propiedades'],
+      id: 'operar', t: 'Multiplicar y dividir', sec: 'Sección 2.2', pag: '24 y 25', antes: ['propiedades'],
       meta: 'Hacer cuentas en notación científica y acomodar el resultado.',
       esencial: [
         ['Los primeros factores por un lado, las potencias de 10 por el otro.', ''],
@@ -282,7 +282,7 @@ return {
       ]
     },
     {
-      id: 'ordenes', t: 'Órdenes de magnitud y sumas', sec: 'Sección 3', pag: '24 a 26', antes: ['operar'],
+      id: 'ordenes', t: 'Órdenes de magnitud y sumas', sec: 'Sección 3', pag: '26 y 27', antes: ['operar'],
       meta: 'Estimar antes de calcular y sumar en notación científica.',
       esencial: [
         ['El orden de magnitud es la potencia de 10.', `${m(`${ci(6.2, 5)}`)} es del orden de ${m(d(5))}.`],

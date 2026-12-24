@@ -7,13 +7,13 @@ const arbol = (ramas, noms, rot) => { const tot = ramas.reduce((a, b) => a + b, 
 return {
   num: 13, titulo: 'Combinatoria: permutaciones y combinaciones', corto: 'contar sin hacer la lista',
   mapa: [['etapas'], ['contrario', 'ordenar'], ['grupos']],
-  fuera: 'Queda en el libro por qué la cuenta de grupos con repetición no se resuelve dividiendo (sección 3.1, página 172).',
+  fuera: 'Queda en el libro por qué la cuenta de grupos con repetición no se resuelve dividiendo (sección 3.1, página 186).',
   previo: 'Este capítulo usa los árboles y las tablas de Matemática 1 (capítulo 14).',
   pregunta: 'un candado tiene cuatro ruedas con los dígitos del 0 al 9. ¿Cuántas claves hay si los cuatro dígitos son distintos?',
 
   temas: [
     {
-      id: 'etapas', t: 'Principio de multiplicación y diagrama de árbol', sec: 'Sección 1', pag: '168', antes: [],
+      id: 'etapas', t: 'Principio de multiplicación y diagrama de árbol', sec: 'Sección 1', pag: '182 y 183', antes: [],
       meta: 'Decidir cuándo se multiplica y cuándo se suma para contar.',
       esencial: [
         ['Armá el resultado paso a paso.', 'Cada paso es una etapa del árbol.'],
@@ -77,7 +77,7 @@ return {
       ]
     },
     {
-      id: 'contrario', t: 'Contar por el complemento', sec: 'Sección 1.1', pag: '169', antes: ['etapas'],
+      id: 'contrario', t: 'Contar por el complemento', sec: 'Sección 1.1', pag: '183', antes: ['etapas'],
       meta: 'Usar el total cuando es más fácil contar los que no cumplen.',
       esencial: [
         ['A veces es más fácil contar los que no cumplen.', 'Sobre todo si el enunciado dice "al menos uno".'],
@@ -142,7 +142,7 @@ return {
       ]
     },
     {
-      id: 'ordenar', t: 'Permutaciones y variaciones', sec: 'Sección 2', pag: '169 a 171', antes: ['etapas'],
+      id: 'ordenar', t: 'Permutaciones y variaciones', sec: 'Sección 2', pag: '183 a 185', antes: ['etapas'],
       meta: 'Contar de cuántas maneras se ordenan elementos distintos.',
       esencial: [
         ['Para el primer lugar están todos. Para el segundo queda uno menos.', 'Y así, uno menos cada vez.'],
@@ -207,7 +207,7 @@ return {
       ]
     },
     {
-      id: 'grupos', t: 'Combinaciones y número combinatorio', sec: 'Sección 3', pag: '171 a 173', antes: ['ordenar'],
+      id: 'grupos', t: 'Combinaciones y número combinatorio', sec: 'Sección 3', pag: '185 a 187', antes: ['ordenar'],
       meta: 'Contar grupos en los que no importa el orden.',
       esencial: [
         ['Antes de contar, preguntate si el orden importa.', 'Un podio, sí. Un equipo sin cargos, no.'],

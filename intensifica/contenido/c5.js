@@ -7,13 +7,13 @@ const nz = (a, b) => { let v; do v = azar(a, b); while (!v); return v; };
 return {
   num: 5, titulo: 'Expresiones, ecuaciones e inecuaciones', corto: 'expresiones, ecuaciones e inecuaciones', neg: true,
   mapa: [['cuadrados', 'restos'], ['soluciones'], ['cero', 'inecuaciones']],
-  fuera: 'Quedan en el libro las pruebas con letras sobre pares e impares (sección 2.1, páginas 58 y 59) y qué pasa al multiplicar por una expresión (sección 3.5, página 62).',
+  fuera: 'Quedan en el libro las pruebas con letras sobre pares e impares (sección 2.1, páginas 61 y 62) y qué pasa al multiplicar por una expresión (sección 3.5, página 65).',
   previo: 'Este capítulo usa la <a href="#1/desigualdad">desigualdad por un negativo</a> y el <a href="#1/division">inverso</a> (capítulo 1), y las ecuaciones de Matemática 1 (capítulo 6).',
   pregunta: 'dos compañeros resuelven la misma ecuación y a uno se le pierde una solución. ¿Dónde?',
 
   temas: [
     {
-      id: 'cuadrados', t: 'Cuadrado de una suma y factor común', sec: 'Sección 1', pag: '56 y 57', antes: [],
+      id: 'cuadrados', t: 'Cuadrado de una suma y factor común', sec: 'Sección 1', pag: '58 y 59', antes: [],
       meta: 'Desarrollar el cuadrado de una suma o de una resta, y sacar factor común.',
       esencial: [
         ['Desde este capítulo, el por entre números es un punto.', `${m('4 · 5')} es cuatro por cinco. Con letras no se escribe nada: ${m(`4${x}`)}.`],
@@ -79,7 +79,7 @@ return {
       ]
     },
     {
-      id: 'restos', t: 'Restos y paridad', sec: 'Sección 2', pag: '57 a 60', antes: [],
+      id: 'restos', t: 'Restos y paridad', sec: 'Sección 2', pag: '59 a 62', antes: [],
       meta: 'Dividir enteros, también negativos, y reconocer pares e impares con letras.',
       esencial: [
         ['En una división entera, el resto nunca es negativo.', 'Va desde 0 hasta uno menos que el divisor.'],
@@ -149,7 +149,7 @@ return {
       ]
     },
     {
-      id: 'soluciones', t: 'Cantidad de soluciones de una ecuación', sec: 'Secciones 3.1, 3.2 y 3.6', pag: '60, 61 y 63', antes: ['cuadrados'],
+      id: 'soluciones', t: 'Cantidad de soluciones de una ecuación', sec: 'Secciones 3.1, 3.2 y 3.6', pag: '62, 63 y 65', antes: ['cuadrados'],
       meta: 'Resolver ecuaciones de primer grado y saber cuántas soluciones tienen.',
       esencial: [
         [`Se puede sumar o restar una expresión con ${x} en los dos miembros.`, 'Las soluciones no cambian.'],
@@ -216,7 +216,7 @@ return {
       ]
     },
     {
-      id: 'cero', t: 'Ecuaciones con un producto igual a cero', sec: 'Secciones 3.3 y 3.4', pag: '61 y 62', antes: ['soluciones'],
+      id: 'cero', t: 'Ecuaciones con un producto igual a cero', sec: 'Secciones 3.3 y 3.4', pag: '64 y 65', antes: ['soluciones'],
       meta: 'Resolver sin perder soluciones cuando la incógnita se multiplica por sí misma.',
       esencial: [
         ['Si un producto da 0, algún factor es 0.', `Si ${m(`${A}${B} = 0`)}, entonces ${m(`${A} = 0`)} o ${m(`${B} = 0`)}.`],
@@ -280,7 +280,7 @@ return {
       ]
     },
     {
-      id: 'inecuaciones', t: 'Inecuaciones', sec: 'Sección 4', pag: '64 a 66', antes: ['soluciones'],
+      id: 'inecuaciones', t: 'Inecuaciones', sec: 'Sección 4', pag: '66 a 68', antes: ['soluciones'],
       meta: 'Resolver desigualdades con una incógnita y representar las soluciones.',
       esencial: [
         ['Se resuelve como una ecuación, con un cuidado.', ''],

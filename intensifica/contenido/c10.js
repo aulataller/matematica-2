@@ -7,13 +7,13 @@ const sector = (cx, cy, r, g, c = 'g') => `<path class="${c}" d="M${cx} ${cy}L${
 return {
   num: 10, titulo: 'Circunferencia, círculo y el número π', corto: 'circunferencia, círculo y π',
   mapa: [['longitud', 'puntos'], ['encerrar', 'area'], ['arcos']],
-  fuera: 'Quedan en el libro las cuentas con el polígono de 12 lados (sección 2, páginas 128 y 129), el paso de los polígonos al círculo (sección 3, página 132) y la prueba de que el centro es único (sección 5, página 135).',
+  fuera: 'Quedan en el libro las cuentas con el polígono de 12 lados (sección 2, páginas 137 y 138), el paso de los polígonos al círculo (sección 3, página 141) y la prueba de que el centro es único (sección 5, páginas 144 y 145).',
   previo: 'Este capítulo usa la <a href="#9/semejantes">semejanza</a> (capítulo 9), Pitágoras (capítulo 4) y la mediatriz (Matemática 1, capítulo 10).',
   pregunta: 'una rueda de 70 cm de diámetro da 1.000 vueltas. ¿Hay un número que sirva para todas las ruedas?',
 
   temas: [
     {
-      id: 'longitud', t: 'Longitud de la circunferencia', sec: 'Secciones 1 y 2.2', pag: '127 y 130', antes: [],
+      id: 'longitud', t: 'Longitud de la circunferencia', sec: 'Secciones 1 y 2.2', pag: '136 y 139', antes: [],
       meta: 'Calcular cuánto mide una circunferencia y volver al diámetro.',
       esencial: [
         ['π es la longitud de la circunferencia dividida por su diámetro.', 'Es el mismo número en todas, porque una es la otra ampliada.'],
@@ -79,7 +79,7 @@ return {
       ]
     },
     {
-      id: 'puntos', t: 'Por tres puntos', sec: 'Sección 5', pag: '134 a 136', antes: [],
+      id: 'puntos', t: 'Por tres puntos', sec: 'Sección 5', pag: '144 y 145', antes: [],
       meta: 'Encontrar el centro de la circunferencia que pasa por tres puntos.',
       esencial: [
         ['El centro está a la misma distancia de los tres puntos.', ''],
@@ -145,7 +145,7 @@ return {
       ]
     },
     {
-      id: 'encerrar', t: 'Aproximación de π con polígonos', sec: 'Sección 2', pag: '128 a 130', antes: ['longitud'],
+      id: 'encerrar', t: 'Aproximación de π con polígonos', sec: 'Sección 2', pag: '137 a 139', antes: ['longitud'],
       meta: 'Acotar π con polígonos y usar esas cotas.',
       esencial: [
         ['Un polígono de adentro es más corto que la circunferencia. Uno de afuera, más largo.', ''],
@@ -212,7 +212,7 @@ return {
       ]
     },
     {
-      id: 'area', t: 'Área del círculo', sec: 'Sección 3', pag: '131 a 133', antes: ['longitud'],
+      id: 'area', t: 'Área del círculo', sec: 'Sección 3', pag: '140 a 142', antes: ['longitud'],
       meta: 'Calcular el área de un círculo y de una corona.',
       esencial: [
         ['El área es π por el radio al cuadrado.', m('A = πr²')],
@@ -277,7 +277,7 @@ return {
       ]
     },
     {
-      id: 'arcos', t: 'Arcos y sectores', sec: 'Sección 4', pag: '133 y 134', antes: ['area'],
+      id: 'arcos', t: 'Arcos y sectores', sec: 'Sección 4', pag: '142 a 144', antes: ['area'],
       meta: 'Calcular una parte de la circunferencia o del círculo.',
       esencial: [
         ['Un arco es un tramo de la circunferencia. Un sector, una porción del círculo.', ''],
