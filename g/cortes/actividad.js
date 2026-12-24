@@ -86,7 +86,7 @@ const CORTES = (() => {
   }
   const arista = (i, j) => AR.findIndex(a => a[0] === i && a[1] === j);
   return {
-    libro: 2, cap: 11, bloque: 3, titulo: 'Cortes en la pantalla', ruta: '11/espacio', alto: 284, k: 34, ox: 180, oy: 142,
+    libro: 2, cap: 11, bloque: 3, titulo: 'Cortes en la pantalla', ruta: '11/cortes', alto: 284, k: 34, ox: 180, oy: 142,
     // Tres puntos sobre las aristas que salen de un mismo vértice: empieza en un triángulo.
     inicio(e) { e.cuerpo = 'cubo'; e.giro = 28; e.P = { a: arista(4, 5), t: .5 }; e.Q = { a: arista(4, 6), t: .5 }; e.R = { a: arista(0, 4), t: .4 }; },
     // Las tres primeras preguntas son del cubo; después, el cilindro y el cono.

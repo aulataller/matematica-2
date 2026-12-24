@@ -3,7 +3,7 @@ const VALOR_ABSOLUTO = (() => {
   const V = { x0: -5, x1: 5, y0: -4, y1: 4 };
   const formula = (a, h, k) => `${Y_} = ${veces(a)}|${menos(h)}|${mas(k)}`;
   return {
-    libro: 2, cap: 6, bloque: 2, titulo: 'Mover la V', ruta: '6/grafico', alto: 272, k: 33, ox: 180, oy: 136,
+    libro: 2, cap: 6, bloque: 2, titulo: 'Mover la V', ruta: '6/modulo', alto: 272, k: 33, ox: 180, oy: 136,
     inicio(e) { e.h = 0; e.k = 0; e.a = 1; },
     entra(e, paso) { if (paso < 2) e.a = 1; },
     controles: [{ id: 'a', nombre: 'Número que multiplica las barras', rotulo: v => '× ' + neg(v), valores: [-3, -2, -1, -.5, .5, 1, 2, 3], pasos: [2] }],
