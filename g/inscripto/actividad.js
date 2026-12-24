@@ -16,7 +16,7 @@ const INSCRIPTO = (() => {
     }
   });
   return {
-    libro: 2, cap: 10, bloque: 3, titulo: 'Un vértice que recorre la circunferencia', ruta: '10', alto: 282, k: 34, ox: 180, oy: 141,
+    libro: 2, cap: 10, bloque: 3, titulo: 'Un vértice que recorre la circunferencia', ruta: '10/angulos', alto: 282, k: 34, ox: 180, oy: 141,
     inicio(e) { e.A = 210; e.B = 320; e.P = 80; },
     asas: { P: punto('P', 1), A: punto('A', 2), B: punto('B', 2) },
     dibujo(e, g) {
