@@ -166,3 +166,8 @@ function ejes({ ex, ey, alto = 190, igual, sinEjes, sinCua, curvas = [], zonas =
 const sist = (nombre, filas) => `<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0"><span class="m">${nombre} =</span><div style="border-left:2.5px solid;border-radius:8px;padding:2px 0 2px 10px">${filas.map(([r, c]) => `<div style="margin:3px 0"><span class="m">${r}</span> <small>si <span class="m">${c}</span></small></div>`).join('')}</div></div>`;
 const red = (v, d = 0) => +(Math.round(v * 10 ** d + 1e-9) / 10 ** d).toFixed(d);   // redondeo
 const mas = v => (v < 0 ? ' − ' : ' + ') + abs(v);                                   // + 3   − 3, para seguir una cuenta
+// Botón a una actividad de /g/ debajo de la figura del tema (en el resumen va solo la figura)
+const mover = (cap, tema, slug, texto) => {
+  const t = CAPS[cap].temas.find(t => t.id === tema), fig = t.fig;
+  t.fig = () => fig() + (/resumen/.test(globalThis.location?.hash) ? '' : `<a class="btn sec" style="margin:4px 0 18px" href="../g/${slug}/">${texto}</a>`);
+};
