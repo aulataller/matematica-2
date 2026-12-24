@@ -4,13 +4,13 @@ const raya = (a, b, k = 1) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1])
 return {
   num: 8, titulo: 'Cuadriláteros: propiedades, construcción y áreas', corto: 'cuadriláteros y diagonales',
   mapa: [['reconocer', 'datos', 'deslizar'], ['diagonales', 'barrilete']],
-  fuera: 'Quedan en el libro las pruebas de los criterios (secciones 1.1 a 1.3, páginas 107 y 108), la vuelta de deslizar un vértice (sección 4.1, página 115) y cómo transformar una figura en otra de igual área (sección 4.3, página 117).',
+  fuera: 'Quedan en el libro las pruebas de los criterios (secciones 1.1 a 1.3, páginas 98 a 100), la vuelta de deslizar un vértice (sección 4.1, página 108) y cómo transformar una figura en otra de igual área (sección 4.3, página 109).',
   previo: 'Este capítulo usa los ángulos entre paralelas, la congruencia y la mediatriz (Matemática 1, capítulo 10), las áreas (Matemática 1, capítulo 11) y Pitágoras (capítulo 4).',
   pregunta: 'cruzás dos varillas y unís sus puntas con un hilo. ¿Qué decide la forma del barrilete?',
 
   temas: [
     {
-      id: 'reconocer', t: 'Reconocer un paralelogramo', sec: 'Sección 1', pag: '106 a 109', antes: [],
+      id: 'reconocer', t: 'Reconocer un paralelogramo', sec: 'Sección 1', pag: '97 a 100', antes: [],
       meta: 'Decidir si un cuadrilátero es un paralelogramo con pocos datos.',
       esencial: [
         ['Un paralelogramo tiene sus dos pares de lados opuestos paralelos.', ''],
@@ -78,7 +78,7 @@ return {
       ]
     },
     {
-      id: 'diagonales', t: 'Rectángulo, rombo y cuadrado', sec: 'Sección 2', pag: '109 a 112', antes: ['reconocer'],
+      id: 'diagonales', t: 'Rectángulo, rombo y cuadrado', sec: 'Sección 2', pag: '101 a 104', antes: ['reconocer'],
       meta: 'Clasificar un cuadrilátero por cómo son y cómo se cortan sus diagonales.',
       esencial: [
         ['Primero mirá si las diagonales se cortan en su punto medio.', 'Si pasa eso, es un paralelogramo.'],
@@ -145,7 +145,7 @@ return {
       ]
     },
     {
-      id: 'datos', t: 'Qué datos fijan la figura', sec: 'Sección 3', pag: '112 a 114', antes: [],
+      id: 'datos', t: 'Qué datos fijan la figura', sec: 'Sección 3', pag: '104 a 106', antes: [],
       meta: 'Decidir si con ciertos datos se arma un cuadrilátero y si sale uno solo.',
       esencial: [
         ['Cuatro lados no fijan un cuadrilátero.', 'Un marco de cuatro listones se deforma y cambia de área.'],
@@ -215,7 +215,7 @@ return {
       ]
     },
     {
-      id: 'deslizar', t: 'Comparación de áreas', sec: 'Sección 4', pag: '114 a 116', antes: [],
+      id: 'deslizar', t: 'Comparación de áreas', sec: 'Sección 4', pag: '107 a 109', antes: [],
       meta: 'Mover un vértice sin cambiar el área y explicar por qué.',
       esencial: [
         ['Si un vértice se mueve por una paralela a la base, el área no cambia.', ''],
@@ -280,7 +280,7 @@ return {
       ]
     },
     {
-      id: 'barrilete', t: 'Área con las diagonales', sec: 'Sección 4.2', pag: '116', antes: ['deslizar'],
+      id: 'barrilete', t: 'Área con las diagonales', sec: 'Sección 4.2', pag: '108 y 109', antes: ['deslizar'],
       meta: 'Calcular el área de un cuadrilátero de diagonales perpendiculares.',
       esencial: [
         ['Si las diagonales son perpendiculares, el área es la mitad de su producto.', ''],

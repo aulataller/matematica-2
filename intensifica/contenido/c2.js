@@ -8,7 +8,7 @@ const pf = () => { let a; do a = azar(11, 98); while (a % 10 === 0); return a / 
 return {
   num: 2, titulo: 'Potencias de exponente entero y notación científica', corto: 'potencias y notación científica', neg: true,
   mapa: [['negativo', 'cientifica'], ['propiedades'], ['operar'], ['ordenes']],
-  fuera: 'Queda en el libro la prueba de las propiedades con exponentes negativos (sección 1.2, páginas 21 y 22).',
+  fuera: 'Queda en el libro la prueba de las propiedades con exponentes negativos (sección 1.2, página 21).',
   previo: 'Este capítulo usa las potencias de Matemática 1 (capítulo 2) y el <a href="#1/division">inverso</a> (capítulo 1).',
   pregunta: '¿cuántos virus en fila cubren la distancia de la Tierra al Sol?',
 
@@ -81,7 +81,7 @@ return {
       ]
     },
     {
-      id: 'propiedades', t: 'Propiedades', sec: 'Sección 1.2', pag: '21 a 23', antes: ['negativo'],
+      id: 'propiedades', t: 'Propiedades', sec: 'Sección 1.2', pag: '21 y 22', antes: ['negativo'],
       meta: 'Escribir un cálculo como una sola potencia, con cualquier exponente entero.',
       esencial: [
         ['Multiplicar potencias de igual base: se suman los exponentes.', m(`${e(8, 2)} × ${e(8, -5)} = ${e(8, -3)}`)],
@@ -282,7 +282,7 @@ return {
       ]
     },
     {
-      id: 'ordenes', t: 'Órdenes de magnitud y sumas', sec: 'Sección 3', pag: '26 y 27', antes: ['operar'],
+      id: 'ordenes', t: 'Órdenes de magnitud y sumas', sec: 'Sección 3', pag: '25 y 26', antes: ['operar'],
       meta: 'Estimar antes de calcular y sumar en notación científica.',
       esencial: [
         ['El orden de magnitud es la potencia de 10.', `${m(`${ci(6.2, 5)}`)} es del orden de ${m(d(5))}.`],

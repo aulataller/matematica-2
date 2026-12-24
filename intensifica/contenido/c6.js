@@ -9,13 +9,13 @@ const irr = () => { let a, b; do { a = nz(-7, 7); b = azar(2, 7); } while (mcd(M
 return {
   num: 6, titulo: 'Función lineal, rectas y proporcionalidad inversa', corto: 'función lineal y rectas', neg: true,
   mapa: [['recta', 'inversa'], ['puntos', 'hiperbola'], ['paralelas', 'grafico'], ['funcion', 'modulo']],
-  fuera: 'Quedan en el libro la prueba de que por dos puntos pasa una sola función lineal (sección 1.1, páginas 74 y 75), la del ángulo recto (sección 3, páginas 80 y 81) y la simetría del gráfico de la proporcionalidad inversa (sección 5.1, páginas 86 y 87).',
+  fuera: 'Quedan en el libro la prueba de que por dos puntos pasa una sola función lineal (sección 1.1, página 69), la del ángulo recto (sección 3, páginas 74 y 75) y la simetría del gráfico de la proporcionalidad inversa (sección 5.1, páginas 79 y 80).',
   previo: 'Este capítulo usa las <a href="#5/soluciones">ecuaciones</a> y las <a href="#5/inecuaciones">inecuaciones</a> (capítulo 5), y la proporcionalidad de Matemática 1 (capítulos 7 y 9).',
   pregunta: 'una rampa sube 2 cuadraditos por cada 3 que avanza. ¿Cómo es la que forma un ángulo recto con ella?',
 
   temas: [
     {
-      id: 'recta', t: 'Qué dicen m y b', sec: 'Sección 1', pag: '72 y 73', antes: [],
+      id: 'recta', t: 'Qué dicen m y b', sec: 'Sección 1', pag: '67 y 68', antes: [],
       meta: 'Leer una función lineal: dónde empieza y cuánto cambia.',
       esencial: [
         [`Una función lineal se escribe ${m(`${y} = <i>m</i>${x} + <i>b</i>`)}.`, 'Su gráfico es una recta.'],
@@ -81,7 +81,7 @@ return {
       ]
     },
     {
-      id: 'puntos', t: 'La recta por dos puntos', sec: 'Secciones 1 a 1.3', pag: '73 a 77', antes: ['recta'],
+      id: 'puntos', t: 'La recta por dos puntos', sec: 'Secciones 1 a 1.3', pag: '68 a 71', antes: ['recta'],
       meta: 'Calcular la pendiente entre dos puntos y escribir la ecuación.',
       esencial: [
         ['La pendiente es el cambio de la salida dividido por el de la entrada.', m(`<i>m</i> = ${fr('Δ<i>y</i>', 'Δ<i>x</i>')}`)],
@@ -148,7 +148,7 @@ return {
       ]
     },
     {
-      id: 'paralelas', t: 'Paralelas y perpendiculares', sec: 'Secciones 2 y 3', pag: '78 a 82', antes: ['puntos'],
+      id: 'paralelas', t: 'Paralelas y perpendiculares', sec: 'Secciones 2 y 3', pag: '72 a 75', antes: ['puntos'],
       meta: 'Reconocer y escribir rectas paralelas y perpendiculares con la pendiente.',
       esencial: [
         ['Las paralelas tienen la misma pendiente.', 'Y distinta parte fija. Si también es igual, son la misma recta.'],
@@ -214,7 +214,7 @@ return {
       ]
     },
     {
-      id: 'grafico', t: 'Ceros y comparaciones', sec: 'Secciones 4 y 4.1', pag: '82 a 84', antes: ['puntos'],
+      id: 'grafico', t: 'Ceros y comparaciones', sec: 'Secciones 4 y 4.1', pag: '76 y 77', antes: ['puntos'],
       meta: 'Leer en el gráfico cuándo una función vale 0, es positiva o supera a otra.',
       esencial: [
         [`El cero es la entrada donde la salida vale 0.`, 'Ahí la recta corta el eje horizontal.'],
@@ -281,7 +281,7 @@ return {
       ]
     },
     {
-      id: 'inversa', t: 'Proporcionalidad inversa', sec: 'Secciones 5 a 5.2', pag: '85 a 88', antes: [],
+      id: 'inversa', t: 'Proporcionalidad inversa', sec: 'Secciones 5 a 5.2', pag: '79 a 81', antes: [],
       meta: 'Reconocer cuándo se conserva el producto y leer el gráfico.',
       esencial: [
         [`En ${m(`${y} = ${fr(8, x)}`)}, el producto es siempre 8.`, `Por ejemplo, ${m('(2; 4)')} y ${m('(4; 2)')}.`],
@@ -346,7 +346,7 @@ return {
       ]
     },
     {
-      id: 'hiperbola', t: 'Asíntotas y corrimientos', sec: 'Sección 5.3', pag: '88 y 89', antes: ['inversa'],
+      id: 'hiperbola', t: 'Asíntotas y corrimientos', sec: 'Sección 5.3', pag: '82', antes: ['inversa'],
       meta: 'Encontrar el dominio y las asíntotas de una hipérbola corrida.',
       esencial: [
         ['El gráfico de la proporcionalidad inversa se llama hipérbola.', ''],
@@ -412,7 +412,7 @@ return {
       ]
     },
     {
-      id: 'funcion', t: 'Función, dominio e imagen', sec: 'Sección 1.4', pag: '77 y 78', antes: ['grafico'],
+      id: 'funcion', t: 'Función, dominio e imagen', sec: 'Sección 1.4', pag: '71 y 72', antes: ['grafico'],
       meta: 'Decidir si una relación es una función y decir su dominio y su imagen.',
       esencial: [
         ['Una función le da a cada entrada una sola salida.', 'Dos entradas sí pueden tener la misma salida.'],
@@ -480,7 +480,7 @@ return {
       ]
     },
     {
-      id: 'modulo', t: 'Función valor absoluto', sec: 'Sección 4.2', pag: '84 y 85', antes: ['grafico'],
+      id: 'modulo', t: 'Función valor absoluto', sec: 'Sección 4.2', pag: '78', antes: ['grafico'],
       meta: 'Reconocer una V, encontrar su vértice y resolver pensando en distancias.',
       esencial: [
         ['El valor absoluto de un número es su distancia al 0.', m('|−5| = 5 y |5| = 5')],
