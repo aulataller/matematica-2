@@ -14,7 +14,7 @@ const RECTA = (() => {
         mover(e, p) { e.m = mitad(entre(p.y, -3.5, 3.5)) - e.b; guardar(e); } }
     },
     dibujo(e, g, paso) {
-      const r = (q, c) => g.curva(x => q.m * x + q.b, V.x0, V.x1, c, 2), o = { x: 0, y: e.b }, a = { x: 1, y: e.b }, m = { x: 1, y: e.b + e.m };
+      const r = (q, c) => g.seg({ x: V.x0, y: q.m * V.x0 + q.b }, { x: V.x1, y: q.m * V.x1 + q.b }, c), o = { x: 0, y: e.b }, a = { x: 1, y: e.b }, m = { x: 1, y: e.b + e.m };
       return g.ejes(V) + (paso < 2 ? e.rastro.map(q => r(q, 'gris')).join('') : '') + r(e, 'lc')
         + g.seg(o, a, 'la') + (e.m ? g.seg(a, m, 'lb') + g.txt({ x: 1, y: e.b + e.m / 2 }, neg(e.m), 20, 0, 'pb ch') : '') + g.txt({ x: .5, y: e.b }, '1', 0, e.m < 0 ? -13 : 13, 'pa ch') + (paso === 1 ? g.pto(o) : paso === 0 ? g.pto(m) : '');
     },
