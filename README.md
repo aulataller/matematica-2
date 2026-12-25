@@ -106,3 +106,4 @@ Páginas propias que acompañan los recuadros del libro con programas de geometr
 `ejercicios/N/` tiene los ejercicios con gráficos del capítulo N: la página, la hoja para imprimir y las respuestas.
 El QR de la primera página de cada capítulo del libro abre `https://aperisse.com.ar/matematica-2/ejercicios/N/`:
 esas direcciones van impresas y no se cambian.
+La última serie, "Problema con video", usa `video.mp4` (el enunciado), `final.mp4` y sus portadas `.jpg`, en la misma carpeta.
