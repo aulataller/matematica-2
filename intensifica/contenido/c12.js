@@ -10,7 +10,7 @@ const dist = l => { const M = suma(l) / l.length; return l.map(v => Math.abs(v -
 const histo = (b, max, paso, rot) => { const W = 340, x0 = 34, y0 = 130, f = b[b.length - 1][1], a = b[0][0], X = v => x0 + (v - a) * (W - x0 - 14) / (f - a), Y = v => y0 - v * 112 / max; let s = ''; for (let v = 0; v <= max + 1e-9; v += paso) s += L(x0, Y(v), W - 10, Y(v), v ? 'cua' : '') + T(x0 - 7, Y(v) + 4, n(v), 'der'); b.forEach(([d, h, k, t], i) => { s += R(X(d), Y(k), X(h) - X(d), y0 - Y(k), 'g') + T(X(d), y0 + 17, d) + (i === b.length - 1 ? T(X(h), y0 + 17, h) : '') + (t ? T((X(d) + X(h)) / 2, Y(k) - 6, t, 'f') : ''); }); return svg(W, 154, s, rot); };
 return {
   num: 12, titulo: 'Estadística: gráficos, medidas de centro y desvío', corto: 'centro, histogramas y dispersión',
-  mapa: [['centro', 'histograma'], ['equilibrio', 'acumulada'], ['dispersion']],
+  mapa: [['encuesta'], ['centro', 'histograma'], ['equilibrio', 'acumulada'], ['dispersion']],
   fuera: 'Quedan en el libro la prueba de que la mediana hace mínima la suma de distancias (sección 1.1, página 165), las cotas de la media con datos agrupados (sección 2.2, página 169) y las pruebas sobre el desvío medio (sección 4.2, página 172).',
   previo: 'Este capítulo usa la media, la moda y la mediana de Matemática 1 (capítulo 13).',
   pregunta: 'en un curso, un solo viaje dura 50 minutos y el resto, menos de 20. ¿Qué número describe el viaje típico?',
@@ -344,7 +344,70 @@ return {
           mirar: ['Dice que suman siempre 0.', 'Dice que así no se distinguen las listas.']
         }
       ]
-    }
+    },
+    conMat({
+      id: 'encuesta', t: 'De la encuesta al gráfico', sec: 'Antes de empezar', pag: '163 y 164', antes: [],
+      meta: 'Reconocer población, muestra y variables, y pasar las respuestas a un gráfico circular.',
+      esencial: [
+        ['La población es el conjunto sobre el que se quiere saber algo.', 'La muestra es la parte a la que se le pregunta.'],
+        ['La muestra tiene que parecerse a la población.', 'Elegir al azar evita preferir a un grupo.'],
+        ['Una variable cualitativa se responde con categorías.', 'Un número también puede ser una categoría, como el del colectivo.'],
+        ['Una variable cuantitativa se responde con cantidades.', 'Discreta, si se cuenta. Continua, si se mide.'],
+        ['La frecuencia relativa es la parte del total.', 'El ángulo en el gráfico circular es esa misma parte de 360°.']
+      ],
+      fig: () => { const c = [100, 82], r = 66, G_ = a => a * Math.PI / 180, d = [['cine', 144, 'g'], ['música', 126, 'cl'], ['teatro', 90, 'b']]; let s = '', u = 0; d.forEach(([t, g, k], i) => { const q = z => [c[0] + r * Math.sin(G_(z)), c[1] - r * Math.cos(G_(z))], a = q(u), b = q(u + g), w = u + g / 2; s += `<path class="${k}" d="M${c}L${a}A${r} ${r} 0 0 1 ${b}Z"/>` + T(c[0] + r * .6 * Math.sin(G_(w)), c[1] - r * .6 * Math.cos(G_(w)) + 5, g + '°', 'f') + R(192, 38 + i * 30, 14, 14, k) + T(214, 50 + i * 30, `${t}: ${g / 4.5} de 80`, 'izq'); u += g; }); return svg(340, 164, s, 'Gráfico circular de 80 respuestas: cine 32, con 144°; música 28, con 126°; teatro 20, con 90°'); },
+      ejemplo: {
+        t: 'Un centro cultural tiene 600 inscriptos y encuesta a 80. Prefieren cine 32, música 28 y teatro 20. ¿Qué ángulo le toca a música?',
+        pasos: [
+          ['600 y 80', 'La población son los 600 inscriptos. La muestra, los 80 encuestados.'],
+          ['Cualitativa', 'La variable es la actividad preferida: se responde con categorías.'],
+          ['{[28/80] = 0,35}', 'La frecuencia relativa de música: el 35 %.'],
+          ['{0,35 · 360 = 126}', 'Le tocan 126° de los 360°.']
+        ],
+        fin: 'Controlamos: 0,4 + 0,35 + 0,25 = 1, y 144° + 126° + 90° = 360°.'
+      },
+      cuidado: 'El porcentaje no es el ángulo. El 35 % ocupa 126°, no 35°.',
+      videos: [['de-la-parte-al-angulo', '¿Qué ángulo le toca?']],
+      ej: [
+        {
+          tipo: 'op', ini: [0], rnd: () => [azar(0, 8)],
+          make: w => { const [q, k] = [['el peso de una mochila', 2], ['la cantidad de materias aprobadas', 1], ['el número de camiseta', 0], ['la temperatura al mediodía', 2], ['la marca del celular', 0], ['la cantidad de mascotas', 1], ['el código postal', 0], ['el agua que toma una persona por día, en litros', 2], ['la cantidad de libros que tiene una casa', 1]][w]; return {
+            q: `¿Qué clase de variable es ${q}?`, ok: k, ops: ['Cualitativa', 'Cuantitativa discreta', 'Cuantitativa continua'],
+            pistas: ['¿Tiene sentido sumar esas respuestas?', 'Si es una cantidad, ¿se cuenta o se mide?'],
+            err: [0, 1, 2].filter(i => i !== k).map(i => [i, k === 0 ? 'Nombra una categoría. Aunque sea un número, no es una cantidad.' : i === 0 ? 'La respuesta es una cantidad.' : k === 1 ? 'Se cuenta de a uno.' : 'Se mide, no se cuenta.']),
+            por: ['Nombra una categoría.', 'Es una cantidad que se cuenta.', 'Es una cantidad que se mide.'][k] }; }
+        },
+        {
+          tipo: 'num', ini: [60, 9], rnd: () => { const t = elegir(20, 25, 50, 60, 80, 200); let k; do k = azar(2, t - 3); while (k * 100 % t || t === 80 && k === 28 || k * 2 === t); return [t, k]; },
+          make: (t, k) => ({
+            q: `De ${t} encuestados, ${k} eligieron "a la mañana". ¿Cuál es la frecuencia relativa, como decimal?`, r: k / t,
+            pistas: ['¿Qué parte del total es?', `{[${k}/${t}]}`],
+            err: errs(k / t, [k, 'Esa es la frecuencia. Falta compararla con el total.'], [t / k, 'Está al revés: se divide por el total.'], [100 * k / t, 'Ese es el porcentaje.']),
+            por: `{[${k}/${t}] = ${n(k / t)}}`
+          })
+        },
+        {
+          tipo: 'num', ini: [15], rnd: () => { let q; do q = 5 * azar(1, 17); while (q === 35 || q === 50); return [q]; },
+          make: q => ({
+            q: `Una categoría reúne el ${q} % de las respuestas. ¿Qué ángulo le toca en el gráfico circular?`, r: 3.6 * q, u: '°',
+            pistas: ['El 100 % son los 360°.', `{${n(q / 100)} · 360}`],
+            err: errs(3.6 * q, [q, 'Ese es el porcentaje.'], [1.8 * q, 'La vuelta completa tiene 360°, no 180°.'], [360 - 3.6 * q, 'Ese es el ángulo de las demás respuestas.']),
+            por: `{${n(q / 100)} · 360 = ${n(3.6 * q)}}`
+          })
+        },
+        {
+          tipo: 'op', ini: [0], rnd: () => [azar(0, 2)],
+          make: w => { const [q, a, b, c] = [['Para saber qué música prefiere un barrio, ¿a quiénes conviene preguntar?', 'A 200 personas en un recital de rock', 'A 50 vecinos elegidos al azar', 'A 90 alumnos de una escuela de tango'], ['Para saber cuánto deporte hacen los trabajadores de un hospital, ¿a quiénes conviene preguntar?', 'A los que van en bicicleta', 'A 30 sorteados de la lista de todo el personal', 'A los que están en un torneo interno'], ['Para saber si gusta la comida de un comedor escolar, ¿a quiénes conviene preguntar?', 'A los que piden repetir', 'A 40 sorteados entre todos los que comen ahí', 'A los que dejaron el plato lleno']][w]; return {
+            q, ok: 1, ops: [a, b, c], pistas: ['¿La muestra se parece a la población?', '¿Quiénes no pueden salir elegidos?'],
+            err: [[0, 'Es un grupo con una preferencia en común.'], [2, 'Es un grupo con una preferencia en común.']], por: 'Elegir al azar evita preferir a un grupo.' }; }
+        },
+        {
+          tipo: 'txt', q: 'Dos barras muestran 60 y 66 votos, pero el eje empieza en 54 y la segunda parece el doble de la primera. ¿Qué pasó? ¿Cómo lo arreglás?',
+          modelo: 'El ojo compara alturas, y las que se ven son 60 − 54 = 6 y 66 − 54 = 12. Por eso una parece el doble. En realidad 66 es solo un 10 % más que 60. Se arregla con el eje desde 0: ahí las alturas son proporcionales a los datos.',
+          mirar: ['Calcula las alturas que se ven.', 'Propone empezar el eje en 0.']
+        }
+      ]
+    })
   ],
 
   diag: [
@@ -357,7 +420,11 @@ return {
     { t: 'acumulada', q: 'Las frecuencias de tres intervalos seguidos son 4, 9 y 6. ¿Cuál es la acumulada al terminar el segundo?', ok: 1, ops: ['9', '13', '19'], err: { 0: 'Falta sumar los del primero.', 2: 'Ese es el total.' } },
     { t: 'acumulada', q: 'Hay 25 datos menores que 10 y 40 menores que 20. ¿Cuántos hay de 10 a 20?', ok: 0, ops: ['15', '40', '65'], err: { 1: 'Ahí también están los menores que 10.', 2: 'Los menores que 10 quedaron contados dos veces.' } },
     { t: 'dispersion', q: 'La media de 2, 6 y 10 es 6. ¿Cuál es el desvío medio?', ok: 2, ops: ['0', '8', m(fr(8, 3))], err: { 0: 'Las distancias van sin signo: 4, 0 y 4.', 1: 'Falta dividir por 3. Ese es también el rango.' } },
-    { t: 'dispersion', q: 'A todos los datos se les suma 10. ¿Qué pasa con el desvío medio?', ok: 1, ops: ['Aumenta 10', 'No cambia', 'Se multiplica por 10'], err: { 0: 'La que aumenta 10 es la media.', 2: 'Eso pasa si multiplicás todos los datos.' } }
+    { t: 'dispersion', q: 'A todos los datos se les suma 10. ¿Qué pasa con el desvío medio?', ok: 1, ops: ['Aumenta 10', 'No cambia', 'Se multiplica por 10'], err: { 0: 'La que aumenta 10 es la media.', 2: 'Eso pasa si multiplicás todos los datos.' } },
+    ...conMat([
+    { t: 'encuesta', q: '¿Qué clase de variable es el número de un documento?', ok: 2, ops: ['Cuantitativa discreta', 'Cuantitativa continua', 'Cualitativa'], err: { 0: 'No cuenta nada: sirve para identificar.', 1: 'No mide nada: sirve para identificar.' } },
+    { t: 'encuesta', q: 'El 20 % de los encuestados eligió "sí". ¿Qué ángulo ocupa en el gráfico circular?', ok: 1, ops: ['20°', '72°', '36°'], err: { 0: 'Ese es el porcentaje. La vuelta entera tiene 360°.', 2: 'Ese es el 10 %.' } }
+    ])
   ],
 
   examen: [
@@ -419,6 +486,10 @@ CAPS[12].resumen = {
     ['Rango', 'Es la distancia entre el dato más chico y el más grande.', '4, 9, 10, 11 y 16: {16 − 4 = 12}.', 'rango = mayor − menor', 'Solo mira los extremos.'],
     ['Desvío medio', 'Es lo que se alejan los datos de la media, en promedio.', 'Media 10. Distancias 6, 1, 0, 1 y 6:<br>{[14/5] = 2,8}', 'La suma de las distancias a la media dividida por la cantidad.', 'Las distancias van sin signo.'],
     ['Si cambian todos los datos', 'Al sumar lo mismo a todos, los datos se corren juntos y no se separan. Al multiplicar, se separan más.', 'Con 5 más en cada dato, sigue 2,8. Con el doble, {2 · 2,8 = 5,6}.', 'Sumar: no cambia.<br>Multiplicar por {k} positivo: se multiplica por {k}.', '']
+  ],
+  encuesta: [
+    ['A quién se le pregunta', 'La población es el conjunto completo. La muestra es una parte, y conviene elegirla al azar.', '80 encuestados de 600 inscriptos.', '', 'La muestra tiene que parecerse a la población.'],
+    ['De la frecuencia al ángulo', 'La frecuencia relativa es la parte del total. En el gráfico circular ocupa esa misma parte de la vuelta.', '28 de 80: {[28/80] = 0,35}. Es el 35 % y ocupa {0,35 · 360 = 126} grados.', 'frecuencia relativa = frecuencia ÷ total', 'Las frecuencias relativas suman 1 y los ángulos, 360°.']
   ]
 };
-CAPS[12].figs = { centro: 1, equilibrio: 0, histograma: 1, acumulada: 0, dispersion: 1 };
+CAPS[12].figs = { centro: 1, equilibrio: 0, histograma: 1, acumulada: 0, dispersion: 1, encuesta: 1 };
