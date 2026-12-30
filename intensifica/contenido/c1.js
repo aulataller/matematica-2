@@ -7,13 +7,13 @@ const irr = (a1, a2, b1, b2) => { let a, b; do { a = azar(a1, a2); b = azar(b1, 
 return {
   num: 1, titulo: 'Números racionales: orden, operaciones e inverso', corto: 'números racionales', neg: true,
   mapa: [['orden'], ['suma', 'producto'], ['desigualdad', 'division']],
-  fuera: 'Quedan en el libro la prueba de la distributividad (sección 3.1, página 11), el producto de dos desigualdades (sección 3.2, página 13) y el secreto del Conejo (sección 4.2, página 16).',
+  fuera: 'Quedan en el libro la prueba de la distributividad (sección 3.1, página 11), el producto de dos desigualdades (sección 3.2, página 12) y el secreto del Conejo (sección 4.2, página 16).',
   previo: 'Este capítulo usa los enteros y las fracciones de Matemática 1 (capítulos 4 y 5).',
   pregunta: 'una máquina multiplica por un número. ¿Existe otra que deshaga siempre lo que hace?',
 
   temas: [
     {
-      id: 'orden', t: 'Ubicar y comparar', sec: 'Sección 1', pag: '7 a 9', antes: [],
+      id: 'orden', t: 'Ubicar y comparar', sec: 'Sección 1', pag: '7 y 8', antes: [],
       meta: 'Ubicar racionales en la recta y decidir cuál es menor.',
       esencial: [
         ['Un racional se puede escribir como fracción de enteros.', `El denominador no puede ser 0. Los enteros también son racionales: ${m(`5 = ${fr(5, 1)}`)}.`],
@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'suma', t: 'Sumar y restar', sec: 'Sección 2', pag: '9 y 10', antes: ['orden'],
+      id: 'suma', t: 'Sumar y restar', sec: 'Sección 2', pag: '9', antes: ['orden'],
       meta: 'Sumar y restar racionales con una unidad común.',
       esencial: [
         ['Primero, pasos del mismo tamaño.', 'Se escriben los dos números con el mismo denominador.'],
@@ -215,7 +215,7 @@ return {
       ]
     },
     {
-      id: 'desigualdad', t: 'Multiplicar una desigualdad', sec: 'Sección 3.2', pag: '12 y 13', antes: ['producto'],
+      id: 'desigualdad', t: 'Multiplicar una desigualdad', sec: 'Sección 3.2', pag: '11 a 13', antes: ['producto'],
       meta: 'Saber cuándo el orden se conserva y cuándo se da vuelta.',
       esencial: [
         [`${m(`${A} < ${B}`)} quiere decir que ${m(`${B} − ${A}`)} es positivo.`, `${m('−3 < 2')}, porque ${m('2 − (−3) = 5')}.`],
@@ -281,7 +281,7 @@ return {
       ]
     },
     {
-      id: 'division', t: 'Inverso y división', sec: 'Sección 4', pag: '14 a 17', antes: ['producto'],
+      id: 'division', t: 'Inverso y división', sec: 'Sección 4', pag: '13 a 16', antes: ['producto'],
       meta: 'Encontrar el inverso de un número y usarlo para dividir.',
       esencial: [
         ['El inverso es el número que multiplicado por el tuyo da 1.', m(`${s(4, 9)} × ${s(9, 4)} = 1`)],
