@@ -10,7 +10,7 @@ const ec = (a, b, r2) => m(`${q(`(${x}${mas(-a)})`)} + ${q(`(${y}${mas(-b)})`)} 
 return {
   num: 4, titulo: 'Raíces, irracionales y teorema de Pitágoras', corto: 'raíces e irracionales', neg: true,
   mapa: [['raices'], ['irracionales', 'propiedades'], ['recta', 'medio'], ['distancia']],
-  fuera: `Quedan en el libro las pruebas de que ${m(raiz(2))} y las demás raíces no son fracciones (secciones 3 y 4, páginas 43 y 44) y el exponente ${fr(3, 2)} (sección 6, página 49).`,
+  fuera: `Quedan en el libro las pruebas de que ${m(raiz(2))} y las demás raíces no son fracciones (secciones 3 y 4, páginas 43 y 44) y el exponente ${fr(3, 2)} (sección 6, página 50).`,
   previo: 'Este capítulo usa los <a href="#3/primos">primos</a> y los <a href="#3/fraccion">decimales periódicos</a> (capítulo 3), y el teorema de Pitágoras de Matemática 1 (capítulo 12).',
   pregunta: 'hay cuadrados de área 1, 2, 3, y así hasta 20. ¿Para cuáles el lado es una fracción?',
 
@@ -144,7 +144,7 @@ return {
       ]
     },
     {
-      id: 'irracionales', t: '¿Fracción o irracional?', sec: 'Secciones 3, 4 y 5', pag: '42 a 47', antes: ['raices'],
+      id: 'irracionales', t: '¿Fracción o irracional?', sec: 'Secciones 3, 4 y 5', pag: '42 a 48', antes: ['raices'],
       meta: 'Reconocer números irracionales por su raíz o por su decimal.',
       esencial: [
         ['Un irracional es un número de la recta que no es una fracción.', ''],
@@ -211,7 +211,7 @@ return {
       ]
     },
     {
-      id: 'recta', t: 'Raíces en la recta', sec: 'Sección 5', pag: '44 a 47', antes: ['irracionales'],
+      id: 'recta', t: 'Raíces en la recta', sec: 'Sección 5', pag: '44 a 48', antes: ['irracionales'],
       meta: 'Construir una raíz con Pitágoras y encerrarla entre decimales.',
       esencial: [
         ['En un triángulo rectángulo, los cuadrados de los catetos suman el de la hipotenusa.', m(`${q('<i>c</i>')} = ${q(A)} + ${q(B)}`)],
@@ -278,7 +278,7 @@ return {
       ]
     },
     {
-      id: 'medio', t: 'Exponentes un medio y un tercio', sec: 'Sección 6', pag: '48 a 50', antes: ['propiedades'],
+      id: 'medio', t: 'Exponentes un medio y un tercio', sec: 'Sección 6', pag: '49 a 51', antes: ['propiedades'],
       meta: 'Entender por qué un exponente fraccionario es una raíz.',
       esencial: [
         ['Exponente un medio es la raíz cuadrada.', m(`${el(49, med)} = ${raiz(49)} = 7`)],
@@ -342,7 +342,7 @@ return {
       ]
     },
     {
-      id: 'distancia', t: 'Distancia y circunferencia', sec: 'Sección 5.1', pag: '47 y 48', antes: ['recta'],
+      id: 'distancia', t: 'Distancia y circunferencia', sec: 'Sección 5.1', pag: '48 y 49', antes: ['recta'],
       meta: 'Calcular la distancia entre dos puntos y reconocer la ecuación de una circunferencia.',
       esencial: [
         ['De un punto a otro se avanza en horizontal y en vertical.', 'Esos tramos son los catetos de un triángulo rectángulo.'],

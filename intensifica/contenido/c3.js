@@ -221,7 +221,7 @@ return {
       ]
     },
     {
-      id: 'fraccion', t: 'De decimal periódico a fracción', sec: 'Sección 3', pag: '31 y 32', antes: ['exacto'],
+      id: 'fraccion', t: 'De decimal periódico a fracción', sec: 'Sección 3', pag: '32 y 33', antes: ['exacto'],
       meta: 'Encontrar la fracción de un decimal que se repite.',
       esencial: [
         ['La idea: buscar dos múltiplos con la misma cola.', 'Al restarlos, la cola se va.'],

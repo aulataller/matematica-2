@@ -11,13 +11,13 @@ const histo = (b, max, paso, rot) => { const W = 340, x0 = 34, y0 = 130, f = b[b
 return {
   num: 12, titulo: 'Estadística: gráficos, medidas de centro y desvío', corto: 'centro, histogramas y dispersión',
   mapa: [['encuesta'], ['centro', 'histograma'], ['equilibrio', 'acumulada'], ['dispersion']],
-  fuera: 'Quedan en el libro la prueba de que la mediana hace mínima la suma de distancias (sección 1.1, página 165), las cotas de la media con datos agrupados (sección 2.2, página 169) y las pruebas sobre el desvío medio (sección 4.2, página 172).',
+  fuera: 'Quedan en el libro la prueba de que la mediana hace mínima la suma de distancias (sección 1.1, página 167), las cotas de la media con datos agrupados (sección 2.2, página 171) y las pruebas sobre el desvío medio (sección 4.2, página 175).',
   previo: 'Este capítulo usa la media, la moda y la mediana de Matemática 1 (capítulo 13).',
   pregunta: 'en un curso, un solo viaje dura 50 minutos y el resto, menos de 20. ¿Qué número describe el viaje típico?',
 
   temas: [
     {
-      id: 'centro', t: 'Media o mediana', sec: 'Secciones 1.1 y 1.3', pag: '164 a 167', antes: [],
+      id: 'centro', t: 'Media o mediana', sec: 'Secciones 1.1 y 1.3', pag: '166 a 169', antes: [],
       meta: 'Calcular la media y la mediana, y elegir cuál responde tu pregunta.',
       esencial: [
         ['La media reparte el total en partes iguales.', 'Se suma todo y se divide por la cantidad de datos.'],
@@ -81,7 +81,7 @@ return {
       ]
     },
     {
-      id: 'histograma', t: 'Intervalos e histogramas', sec: 'Sección 2', pag: '167 a 169', antes: [],
+      id: 'histograma', t: 'Intervalos e histogramas', sec: 'Sección 2', pag: '169 a 172', antes: [],
       meta: 'Agrupar datos y dibujar un histograma que no engañe.',
       esencial: [
         [`El intervalo ${m('[10; 20)')} incluye el 10 y no el 20.`, 'Así cada dato cae en uno solo.'],
@@ -146,7 +146,7 @@ return {
       ]
     },
     {
-      id: 'equilibrio', t: 'La media como equilibrio', sec: 'Sección 1.2', pag: '166', antes: ['centro'],
+      id: 'equilibrio', t: 'La media como equilibrio', sec: 'Sección 1.2', pag: '168', antes: ['centro'],
       meta: 'Usar que los desvíos respecto de la media suman 0.',
       esencial: [
         ['El desvío de un dato es el dato menos la media.', 'Lleva signo: negativo si queda por debajo.'],
@@ -210,7 +210,7 @@ return {
       ]
     },
     {
-      id: 'acumulada', t: 'Frecuencia acumulada', sec: 'Sección 3', pag: '170 y 171', antes: ['histograma'],
+      id: 'acumulada', t: 'Frecuencia acumulada', sec: 'Sección 3', pag: '172 a 174', antes: ['histograma'],
       meta: 'Leer cuántos datos quedan por debajo de un valor.',
       esencial: [
         ['La acumulada dice cuántos datos son menores que un valor.', 'Se suman las frecuencias desde abajo.'],
@@ -278,7 +278,7 @@ return {
       ]
     },
     {
-      id: 'dispersion', t: 'Rango y desvío medio', sec: 'Sección 4', pag: '171 a 173', antes: ['equilibrio'],
+      id: 'dispersion', t: 'Rango y desvío medio', sec: 'Sección 4', pag: '174 a 176', antes: ['equilibrio'],
       meta: 'Medir cuánto se alejan los datos y comparar dos grupos.',
       esencial: [
         ['El rango es el mayor menos el menor.', 'Solo mira los extremos.'],
@@ -346,7 +346,7 @@ return {
       ]
     },
     conMat({
-      id: 'encuesta', t: 'De la encuesta al gráfico', sec: 'Antes de empezar', pag: '163 y 164', antes: [],
+      id: 'encuesta', t: 'De la encuesta al gráfico', sec: 'Antes de empezar', pag: '165 y 166', antes: [],
       meta: 'Reconocer población, muestra y variables, y pasar las respuestas a un gráfico circular.',
       esencial: [
         ['La población es el conjunto sobre el que se quiere saber algo.', 'La muestra es la parte a la que se le pregunta.'],
