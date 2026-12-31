@@ -7,13 +7,13 @@ const nz = (a, b) => { let v; do v = azar(a, b); while (!v); return v; };
 return {
   num: 5, titulo: 'Expresiones, ecuaciones e inecuaciones', corto: 'expresiones, ecuaciones e inecuaciones', neg: true,
   mapa: [['cuadrados', 'restos'], ['soluciones'], ['cero', 'inecuaciones']],
-  fuera: 'Quedan en el libro las pruebas con letras sobre pares e impares (sección 2.1, página 58) y qué pasa al multiplicar por una expresión (sección 3.5, página 61).',
+  fuera: 'Quedan en el libro las pruebas con letras sobre pares e impares (sección 2.1, página 57) y qué pasa al multiplicar por una expresión (sección 3.5, página 61).',
   previo: 'Este capítulo usa la <a href="#1/desigualdad">desigualdad por un negativo</a> y el <a href="#1/division">inverso</a> (capítulo 1), y las ecuaciones de Matemática 1 (capítulo 6).',
   pregunta: 'dos compañeros resuelven la misma ecuación y a uno se le pierde una solución. ¿Dónde?',
 
   temas: [
     {
-      id: 'cuadrados', t: 'Cuadrado de una suma y factor común', sec: 'Sección 1', pag: '55 y 56', antes: [],
+      id: 'cuadrados', t: 'Cuadrado de una suma y factor común', sec: 'Sección 1', pag: '54 a 56', antes: [],
       meta: 'Desarrollar el cuadrado de una suma o de una resta, y sacar factor común.',
       esencial: [
         ['Desde este capítulo, el por entre números es un punto.', `${m('4 · 5')} es cuatro por cinco. Con letras no se escribe nada: ${m(`4${x}`)}.`],
